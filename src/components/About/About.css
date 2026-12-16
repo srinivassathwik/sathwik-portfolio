@@ -142,7 +142,7 @@
   align-items: center;
   gap: 1rem;
   padding: 0.75rem 1rem;
-  background: rgba(255,255,255,0.03);
+  background: rgba(var(--ink-rgb), 0.03);
   border-bottom: 1px solid var(--border-card);
 }
 
@@ -154,7 +154,7 @@
 .code-dots span {
   width: 10px; height: 10px;
   border-radius: 50%;
-  background: rgba(255,255,255,0.1);
+  background: rgba(var(--ink-rgb), 0.1);
 }
 
 .code-dots span:nth-child(1) { background: #FF5F57; }
@@ -189,3 +189,8 @@
     gap: 3rem;
   }
 }
+
+/* No photo available (not uploaded yet, or the image host is
+   unreachable on the visitor's network): hide the empty avatar
+   circle for visitors. The admin still sees it to upload one. */
+.about-photo:has(.photo-icon):not(:has(.editable-photo-overlay)) { display: none; }

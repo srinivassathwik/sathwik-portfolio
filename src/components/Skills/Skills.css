@@ -106,7 +106,7 @@
 
 .skill-bar-wrap {
   height: 3px;
-  background: rgba(255,255,255,0.06);
+  background: rgba(var(--ink-rgb), 0.06);
   border-radius: 2px;
   overflow: hidden;
   margin-bottom: 0.5rem;
@@ -124,5 +124,12 @@
 }
 
 @media (max-width: 600px) {
-  .skills-grid { grid-template-columns: 1fr 1fr; }
+  .skills-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .skill-card { padding: 1rem; min-width: 0; }
+  /* Badge sits above the name so long category names never overflow */
+  .skill-top { flex-direction: column-reverse; align-items: flex-start; gap: 0.4rem; }
+  .skill-name { font-size: 0.86rem; overflow-wrap: anywhere; }
+  .skill-category-badge { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .skills-filters { gap: 0.4rem; margin-bottom: 2rem; }
+  .filter-btn { min-height: 40px; padding: 0.4rem 0.9rem; }
 }

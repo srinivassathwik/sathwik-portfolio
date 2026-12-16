@@ -1,8 +1,11 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import seoStatic from './seo-static.js'
 
 export default defineConfig({
-  plugins: [react()],
+  // seoStatic(): plain-HTML copy of the content for crawlers that
+  // don't run JavaScript — see seo-static.js
+  plugins: [react(), seoStatic()],
   build: {
     rollupOptions: {
       output: {

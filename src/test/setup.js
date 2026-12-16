@@ -37,23 +37,53 @@ global.ResizeObserver = global.ResizeObserver || MockResizeObserver;
 // ── scrollIntoView (used by Navbar, CommandPalette, FAQ links) ──
 Element.prototype.scrollIntoView = Element.prototype.scrollIntoView || vi.fn();
 
-// ── AudioContext (used by SoundContext) ──
+// ── AudioContext (used by SoundContext — UI blips + ambient pad) ──
+// A minimal but faithful-enough AudioParam mock: keeps the same
+// setValueAtTime/exponentialRampToValueAtTime spies the original mock
+// had (so nothing that already relied on them changes), and additionally
+// tracks `.value` like a real AudioParam so code that reads it back
+// (e.g. the ambient pad's fade-out) doesn't see `undefined`.
+function makeAudioParam(initial = 0) {
+  const param = {
+    value: initial,
+    setValueAtTime: vi.fn((v) => { param.value = v; return param; }),
+    exponentialRampToValueAtTime: vi.fn((v) => { param.value = v; return param; }),
+    linearRampToValueAtTime: vi.fn((v) => { param.value = v; return param; }),
+    cancelScheduledValues: vi.fn(() => param),
+  };
+  return param;
+}
 class MockAudioContext {
   state = 'running';
   currentTime = 0;
+  destination = {};
   createOscillator() {
     return {
       type: 'sine',
-      frequency: { setValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn() },
+      frequency: makeAudioParam(440),
+      detune: makeAudioParam(0),
       connect: vi.fn(),
+      disconnect: vi.fn(),
       start: vi.fn(),
       stop: vi.fn(),
     };
   }
   createGain() {
     return {
-      gain: { setValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn() },
+      gain: makeAudioParam(1),
       connect: vi.fn(),
+      disconnect: vi.fn(),
+    };
+  }
+  // Used by the ambient background-music pad (SoundContext) — not by
+  // the short UI blips, which only need oscillator + gain.
+  createBiquadFilter() {
+    return {
+      type: 'lowpass',
+      frequency: makeAudioParam(350),
+      Q: makeAudioParam(1),
+      connect: vi.fn(),
+      disconnect: vi.fn(),
     };
   }
   resume() { return Promise.resolve(); }

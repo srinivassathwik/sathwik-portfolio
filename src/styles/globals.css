@@ -32,6 +32,9 @@
   --border-card:   rgba(255, 255, 255, 0.05);
   --glass-bg:      rgba(15, 23, 42, 0.6);
   --grid-line:     rgba(56, 189, 248, 0.03);
+  /* RGB of the theme's "ink": white on dark themes, near-black on
+     light ones. Use rgba(var(--ink-rgb), a) for hairlines/tints. */
+  --ink-rgb:       255, 255, 255;
   --font-display:  'Syne', sans-serif;
   --font-body:     'Outfit', sans-serif;
   --font-mono:     'JetBrains Mono', monospace;
@@ -261,3 +264,28 @@ button {
 @media (max-width: 768px) {
   button { cursor: pointer; }
 }
+
+/* ── Pre-JS content (see seo-static.js) ────────────────────
+   Plain-HTML copy of the page that crawlers read and that shows
+   for the split second before React mounts and replaces it. */
+.seo-static {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 7rem 1.25rem 4rem;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  line-height: 1.7;
+}
+.seo-static h1 {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  font-size: clamp(2.4rem, 8vw, 4.5rem);
+  line-height: 1;
+  margin: 0.75rem 0 1.25rem;
+}
+.seo-static h2 { color: var(--text-primary); font-family: var(--font-display); margin: 3rem 0 1rem; font-size: 1.6rem; }
+.seo-static h3 { color: var(--text-primary); margin: 1.5rem 0 0.4rem; font-size: 1.1rem; }
+.seo-static p, .seo-static li, .seo-static dd { margin-bottom: 0.6rem; }
+.seo-static ul { padding-left: 1.1rem; }
+.seo-static dt { color: var(--text-primary); font-weight: 600; margin-top: 1rem; }
+.seo-static a { color: var(--accent); text-decoration: underline; }

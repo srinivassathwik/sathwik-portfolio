@@ -61,12 +61,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-    <!-- All 5 themes' display fonts load upfront (not per-theme) so
-         swapping themes never shows a flash of fallback font while a
-         family loads. Outfit (body) and JetBrains Mono (code/labels)
-         are shared across every theme. -->
+    <!-- Every theme has its own type pairing (see src/styles/themes.css):
+         Terminal  JetBrains Mono + IBM Plex Sans
+         Kinetic   Bricolage Grotesque + Instrument Sans
+         Pearl     Fraunces + Newsreader
+         Gotham    Anton + IBM Plex Sans Condensed
+         Voyage    DM Serif Display + Outfit + Space Mono
+         One stylesheet request covers all of them; browsers only
+         download the font files a theme actually uses. -->
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&family=Newsreader:ital,wght@0,500;0,600;1,500;1,600&family=Archivo+Black&family=Baloo+2:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Serif+Display:ital@0;1&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Sans:wght@400..600&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Outfit:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     />
 
@@ -84,10 +88,10 @@
         var THEMES = ['terminal', 'kinetic', 'pearl', 'gotham', 'voyage'];
         var BG_COLORS = {
           terminal: '#0A0A0A',
-          kinetic:  '#0D0A1A',
-          pearl:    '#17130F',
-          gotham:   '#060607',
-          voyage:   '#0B1F2A',
+          kinetic:  '#F2F0EA',
+          pearl:    '#F4EEE3',
+          gotham:   '#070708',
+          voyage:   '#0B1E29',
         };
         var params = new URLSearchParams(window.location.search);
         var requested = params.get('theme');
@@ -101,7 +105,9 @@
     </script>
 
     <!-- ============================================================
-         STRUCTURED DATA — identity layer (Person + WebSite).
+         STRUCTURED DATA — identity layer (ProfilePage → Person + WebSite).
+         ProfilePage is Google's recommended type for a page about one
+         person; bump dateModified when you actually change the profile.
          This stays static/site-wide. Content-specific schema
          (Services, FAQ) lives next to that content in the React
          components themselves, so it can never drift out of sync
@@ -114,17 +120,38 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "ProfilePage",
+            "@id": "https://sathwik-portfolio-web.onrender.com/#profile",
+            "url": "https://sathwik-portfolio-web.onrender.com/",
+            "name": "Srinivas Sathwik Maddali — Software Developer & AI Engineer",
+            "inLanguage": "en-IN",
+            "dateCreated": "2025-07-11T00:00:00+05:30",
+            "dateModified": "2026-12-16T00:00:00+05:30",
+            "mainEntity": { "@id": "https://sathwik-portfolio-web.onrender.com/#person" },
+            "isPartOf": { "@id": "https://sathwik-portfolio-web.onrender.com/#website" }
+          },
+          {
             "@type": "Person",
             "@id": "https://sathwik-portfolio-web.onrender.com/#person",
             "name": "Srinivas Sathwik Maddali",
-            "alternateName": "Sathwik Maddali",
+            "alternateName": ["Sathwik Maddali", "Sathwik"],
             "url": "https://sathwik-portfolio-web.onrender.com/",
             "image": "https://sathwik-portfolio-web.onrender.com/preview.jpg",
             "jobTitle": "Software Developer & AI Engineer",
-            "description": "Software Developer and AI Automation Specialist building intelligent systems with Python, LLMs, and full-stack development.",
+            "description": "Software Developer and AI Engineer at Aorzon Technologies in Hyderabad, India, building AI automation, LLM workflows (RAG, ReAct, multi-agent systems), web scraping pipelines and full-stack web apps.",
+            "hasOccupation": {
+              "@type": "Occupation",
+              "name": "AI Engineer",
+              "occupationLocation": { "@type": "City", "name": "Hyderabad" },
+              "skills": "Python, Generative AI, LLM engineering, prompt engineering, RAG, multi-agent systems, Playwright, React, Supabase"
+            },
             "worksFor": {
               "@type": "Organization",
               "name": "Aorzon Technologies"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "N.B.K.R. Institute of Science & Technology"
             },
             "address": {
               "@type": "PostalAddress",
@@ -133,14 +160,16 @@
               "addressCountry": "IN"
             },
             "email": "mailto:srinivassathwikmaddali@gmail.com",
+            "knowsLanguage": ["English", "Telugu"],
             "sameAs": [
               "https://linkedin.com/in/srinivas-sathwik-maddali-3b9a32268",
               "https://github.com/srinivassathwik"
             ],
             "knowsAbout": [
-              "Python", "Artificial Intelligence", "LLM Engineering",
-              "Prompt Engineering", "Automation", "Web Scraping",
-              "Full Stack Development", "React"
+              "Python", "Generative AI", "Artificial Intelligence", "LLM Engineering",
+              "Prompt Engineering", "Retrieval-Augmented Generation", "Multi-Agent Systems",
+              "AI Automation", "Web Scraping", "Playwright", "Data Engineering",
+              "React", "Supabase", "Full Stack Development"
             ]
           },
           {
@@ -148,7 +177,7 @@
             "@id": "https://sathwik-portfolio-web.onrender.com/#website",
             "url": "https://sathwik-portfolio-web.onrender.com/",
             "name": "Srinivas Sathwik Maddali — Portfolio",
-            "description": "Portfolio of Srinivas Sathwik Maddali, Software Developer and AI Automation Specialist in Hyderabad, India.",
+            "description": "Portfolio of Srinivas Sathwik Maddali, Software Developer and AI Engineer in Hyderabad, India.",
             "publisher": { "@id": "https://sathwik-portfolio-web.onrender.com/#person" },
             "inLanguage": "en-IN"
           }

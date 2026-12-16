@@ -113,3 +113,15 @@
 @media (max-width: 600px) {
   .phil-grid { grid-template-columns: 1fr; }
 }
+
+@media (max-width: 600px) {
+  .phil-header { text-align: left; }
+  .phil-header .section-label { justify-content: flex-start; }
+}
+
+@media (max-width: 600px) {
+  .phil-header { margin-bottom: 3rem; }
+  .phil-card { padding: 1.4rem 1.25rem; }
+  .phil-icon { margin-bottom: 0.4rem; }
+  .phil-quote-mark { font-size: 2.6rem; margin-bottom: 0.4rem; }
+}

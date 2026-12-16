@@ -43,6 +43,6 @@ export const faqData = [
   {
     id: 'stack',
     question: 'What tools and technologies does Sathwik work with?',
-    answer: 'Python, React, LLM frameworks and prompt engineering, Playwright for browser automation, Supabase/Postgres, and modern AI tooling for building RAG and multi-agent systems.',
+    answer: 'Python and Flask for back ends; React, Vite, Tailwind CSS and Framer Motion for front ends; Playwright and Selenium for browser automation; Supabase/PostgreSQL with Deno edge functions for data; and generative AI tooling — prompt engineering, RAG, ReAct, multi-agent systems, local LLMs via Ollama, and AI pair programming.',
   },
 ];

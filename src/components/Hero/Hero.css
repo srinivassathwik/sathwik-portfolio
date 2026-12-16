@@ -142,7 +142,8 @@
 }
 
 .cta-primary:hover {
-  background: #7DD3FC;
+  background: var(--accent);
+  filter: brightness(1.12);
   transform: translateY(-2px);
   box-shadow: 0 8px 30px rgba(var(--accent-rgb),0.3);
 }
@@ -325,13 +326,76 @@
   .hero-content {
     grid-template-columns: 1fr;
     text-align: left;
+    gap: 2rem;
   }
-  .hero-photo-wrap { display: none; }
+  /* Tablet/phone: the photo used to be hidden entirely. Show it as a
+     compact "ID card" above the name — portrait on the left, status
+     and stats stacked beside it. */
+  .hero-photo-wrap {
+    order: -1;
+    display: grid;
+    grid-template-columns: 132px 1fr;
+    grid-template-rows: auto auto auto;
+    align-items: center;
+    justify-items: start;
+    column-gap: 1rem;
+    row-gap: 0.6rem;
+    height: auto;
+    max-width: 420px;
+  }
+  .hero-photo-ring { display: none; }
+  .hero-photo-placeholder {
+    grid-row: 1 / span 3;
+    width: 132px;
+    height: 156px;
+    border-radius: min(var(--radius-card), 14px);
+  }
+  .hero-badge,
+  .hero-stat {
+    position: static;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.4rem 0.8rem;
+    text-align: left;
+  }
+  .hero-stat .stat-number { font-size: 1.15rem; }
+  .hero-stat .stat-label { margin-top: 0; }
+  /* If no photo could be loaded, don't show visitors an empty frame
+     (the admin still sees it, so they can upload one). */
+  .hero-photo-wrap:has(.photo-icon):not(:has(.editable-photo-overlay)) { display: none; }
 }
 
 @media (max-width: 600px) {
-  .hero-name { font-size: 2.8rem; }
-  .hero-ctas { flex-direction: column; align-items: flex-start; }
+  .hero-content { padding-top: 5.5rem; }
+  .hero-name { font-size: clamp(2.5rem, 12.5vw, 3.4rem); overflow-wrap: anywhere; }
+  .hero-prelabel {
+    flex-wrap: wrap;
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+    row-gap: 0.25rem;
+  }
+  .hero-tagline { font-size: 1rem; min-height: 1.6em; }
+  .hero-bio { font-size: 1rem; }
+  /* Two equal buttons side by side, text link underneath */
+  .hero-ctas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    width: 100%;
+  }
+  .cta-primary,
+  .cta-secondary {
+    justify-content: center;
+    padding: 0.85rem 0.75rem;
+    min-height: 48px;
+    font-size: 0.86rem;
+  }
+  .cta-ghost {
+    grid-column: 1 / -1;
+    padding: 0.5rem 0;
+  }
+  .hero-scroll { display: none; }
 }
 
 
@@ -418,4 +482,18 @@
   background: var(--accent);
   color: #000;
   transform: translateY(-2px);
+}
+/* Visitors (not the admin) never see "Add your photo here": if the
+   photo is missing or can't load on their network, the frame shows
+   the SSM monogram instead. */
+.hero-photo-wrap:not(:has(.editable-photo-overlay)) .photo-icon svg,
+.hero-photo-wrap:not(:has(.editable-photo-overlay)) .photo-hint { display: none; }
+.hero-photo-wrap:not(:has(.editable-photo-overlay)) .photo-icon { opacity: 1; }
+.hero-photo-wrap:not(:has(.editable-photo-overlay)) .photo-icon::before {
+  content: 'SSM';
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: rgba(var(--accent-rgb), 0.85);
 }

@@ -74,6 +74,32 @@
 }
 @keyframes mascotCursorBlink { 50% { opacity: 0.3; } }
 
+/* Terminal: a hard signal-flash at each patrol pause — sharp on/off
+   (no fade) to match the terminal's blunt, blocky character, unlike
+   the softer blooms/pulses the other themes use. Same pause windows
+   as mascotPatrol (0-8%, 42-50%, 92-100%). */
+.guide-shape--terminal {
+  position: relative;
+}
+.guide-shape--terminal::before {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border-radius: 4px;
+  background: rgba(var(--accent-rgb), 0.45);
+  opacity: 0;
+  animation: mascotSignal 8s steps(1, end) infinite;
+  pointer-events: none;
+}
+@keyframes mascotSignal {
+  0%, 3%    { opacity: 0.9; }
+  4%, 39%   { opacity: 0; }
+  42%, 45%  { opacity: 0.9; }
+  46%, 89%  { opacity: 0; }
+  92%, 95%  { opacity: 0.9; }
+  96%, 100% { opacity: 0; }
+}
+
 /* Kinetic: small gradient blob, hopping */
 .mascot-blob {
   width: 20px;
@@ -85,6 +111,35 @@
 @keyframes mascotHop {
   from { transform: translateY(0) scaleX(1); }
   to   { transform: translateY(-5px) scaleX(0.92); }
+}
+
+/* Kinetic: an expanding energy ring "pings" outward at each patrol
+   pause — matches the motion-first mood better than a static glow.
+   Same pause windows as mascotPatrol. */
+.guide-shape--kinetic {
+  position: relative;
+}
+.guide-shape--kinetic::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(var(--accent-rgb), 0.65);
+  opacity: 0;
+  animation: mascotPulseRing 8s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes mascotPulseRing {
+  0%        { opacity: 0;   transform: scale(0.8); }
+  2%        { opacity: 0.9; transform: scale(0.8); }
+  9%        { opacity: 0;   transform: scale(1.7); }
+  10%, 40%  { opacity: 0;   transform: scale(0.8); }
+  42%       { opacity: 0.9; transform: scale(0.8); }
+  49%       { opacity: 0;   transform: scale(1.7); }
+  50%, 90%  { opacity: 0;   transform: scale(0.8); }
+  92%       { opacity: 0.9; transform: scale(0.8); }
+  99%       { opacity: 0;   transform: scale(1.7); }
+  100%      { opacity: 0;   transform: scale(0.8); }
 }
 
 /* Pearl: soft drifting glow orb */
@@ -101,6 +156,30 @@
   50%       { transform: translateY(-4px); }
 }
 
+/* Pearl: a soft luminous bloom breathes in at each patrol pause —
+   bigger and gentler than the other themes' pulses, matching the
+   warm/unhurried mood. Same pause windows as mascotPatrol. */
+.guide-shape--pearl {
+  position: relative;
+}
+.guide-shape--pearl::before {
+  content: '';
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.55), transparent 70%);
+  opacity: 0;
+  animation: mascotBloom 8s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes mascotBloom {
+  0%, 5%    { opacity: 0.9; }
+  16%, 34%  { opacity: 0; }
+  42%, 47%  { opacity: 0.9; }
+  58%, 84%  { opacity: 0; }
+  92%, 100% { opacity: 0.9; }
+}
+
 /* Gotham: bat silhouette (the animal — see component comment) */
 .mascot-bat {
   color: var(--text-primary);
@@ -112,6 +191,31 @@
   to   { transform: scaleX(0.72); }
 }
 
+/* Gotham: a soft light catches the bat right as it pauses at each
+   end of its patrol, then fades as it moves on — same "swept by
+   the beam" idea as the hero/loader searchlight, scaled down.
+   Timed to mascotPatrol's own pause windows (0-8%, 42-50%, 92-100%). */
+.guide-shape--gotham {
+  position: relative;
+}
+.guide-shape--gotham::before {
+  content: '';
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.55), transparent 70%);
+  opacity: 0;
+  animation: mascotSpotlight 8s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes mascotSpotlight {
+  0%, 4%    { opacity: 0.9; }
+  10%, 38%  { opacity: 0; }
+  42%, 46%  { opacity: 0.9; }
+  50%, 88%  { opacity: 0; }
+  92%, 100% { opacity: 0.9; }
+}
+
 /* Voyage: paper boat, bobbing */
 .mascot-boat {
   animation: mascotBob 1.3s ease-in-out infinite alternate;
@@ -120,6 +224,35 @@
 @keyframes mascotBob {
   from { transform: rotate(-4deg); }
   to   { transform: rotate(4deg); }
+}
+
+/* Voyage: a fading wake trails behind the boat while it's under
+   way, and disappears while it's "docked" at either end of the
+   patrol — same pause/transit windows as mascotPatrol above. */
+.guide-shape--voyage {
+  position: relative;
+}
+.guide-shape--voyage::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: 32px;
+  height: 7px;
+  margin-right: 4px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.65));
+  opacity: 0;
+  animation: mascotWake 8s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes mascotWake {
+  0%, 8%    { opacity: 0; }
+  25%       { opacity: 0.9; }
+  42%, 50%  { opacity: 0; }
+  71%       { opacity: 0.9; }
+  92%, 100% { opacity: 0; }
 }
 
 /* Hide on very small screens to avoid crowding content, and
@@ -135,7 +268,12 @@
   .mascot-blob,
   .mascot-orb,
   .mascot-bat,
-  .mascot-boat {
+  .mascot-boat,
+  .guide-shape--terminal::before,
+  .guide-shape--kinetic::before,
+  .guide-shape--pearl::before,
+  .guide-shape--gotham::before,
+  .guide-shape--voyage::after {
     animation: none;
   }
 }

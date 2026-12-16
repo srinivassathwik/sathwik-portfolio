@@ -134,6 +134,22 @@ export const skills = [
   { name: "Data Engineering",  category: "Data",       level: 85 },
   { name: "Git",               category: "Tool",       level: 80 },
   { name: "Vibe Coding",       category: "Mindset",    level: 98 },
+  // ── Generative AI ──────────────────────────────────────────
+  { name: "Generative AI",     category: "GenAI",      level: 90 },
+  { name: "AI Pair Programming (Copilot, Claude)", category: "GenAI", level: 92 },
+  { name: "Local LLMs (Ollama)", category: "GenAI",    level: 78 },
+  // ── Tools used to build this portfolio ─────────────────────
+  { name: "React",             category: "Web",        level: 80 },
+  { name: "Vite",              category: "Tool",       level: 80 },
+  { name: "Tailwind CSS",      category: "Web",        level: 78 },
+  { name: "Framer Motion",     category: "Web",        level: 75 },
+  { name: "Supabase",          category: "Database",   level: 82 },
+  { name: "PostgreSQL",        category: "Database",   level: 72 },
+  { name: "Edge Functions (Deno)", category: "Cloud",  level: 70 },
+  { name: "Render (Deploy)",   category: "Cloud",      level: 78 },
+  { name: "Vitest & Testing Library", category: "Testing", level: 72 },
+  { name: "REST APIs",         category: "Web",        level: 85 },
+  { name: "SEO & GEO",         category: "Web",        level: 75 },
 ];
 
 export const experience = [

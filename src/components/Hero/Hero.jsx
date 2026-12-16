@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { TypeAnimation } from 'react-type-animation';
 import { personal } from '../../data/portfolioData';
 import { useProfilePicture } from '../../hooks/useProfilePicture';
+import { splitLines } from '../../lib/textUtils';
 import { useAdmin } from '../../context/AdminContext';
 import { useSiteSettingsContext } from '../../context/SiteSettingsContext';
 import EditablePhoto from '../AdminBar/EditablePhoto';
@@ -16,7 +17,7 @@ import './Hero.css';
 
 export default function Hero() {
   const canvasRef = useRef(null);
-  const { url: profilePicUrl, uploadPicture } = useProfilePicture();
+  const { url: profilePicUrl, fallbackUrl: profilePicFallback, uploadPicture } = useProfilePicture();
   const { isAdmin } = useAdmin();
   const { settings, reload: reloadSettings } = useSiteSettingsContext();
   const [editing, setEditing] = useState(false);
@@ -55,7 +56,25 @@ export default function Hero() {
       r: Math.random() * 1.5 + 0.5,
     }));
 
+    // Particle colour follows the active theme's accent (re-read
+    // periodically so switching themes recolours it live).
+    let rgb = '56,189,248';
+    let frame = 0;
+    const readAccent = () => {
+      const v = getComputedStyle(document.documentElement)
+        .getPropertyValue('--accent-rgb').trim();
+      if (v) rgb = v.replace(/\s+/g, '');
+    };
+    readAccent();
+    // Some themes hide the canvas via CSS — skip the drawing work then.
+    let visible = getComputedStyle(canvas).display !== 'none';
+
     const draw = () => {
+      if (++frame % 60 === 0) {
+        readAccent();
+        visible = getComputedStyle(canvas).display !== 'none';
+      }
+      if (!visible) { raf = requestAnimationFrame(draw); return; }
       ctx.clearRect(0, 0, w, h);
 
       // Draw edges
@@ -68,7 +87,7 @@ export default function Hero() {
             ctx.beginPath();
             ctx.moveTo(nodes[i].x, nodes[i].y);
             ctx.lineTo(nodes[j].x, nodes[j].y);
-            ctx.strokeStyle = `rgba(56,189,248,${(1 - dist / 150) * 0.12})`;
+            ctx.strokeStyle = `rgba(${rgb},${(1 - dist / 150) * 0.12})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
@@ -81,7 +100,7 @@ export default function Hero() {
           ctx.beginPath();
           ctx.moveTo(nodes[i].x, nodes[i].y);
           ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `rgba(56,189,248,${(1 - dist / 180) * 0.25})`;
+          ctx.strokeStyle = `rgba(${rgb},${(1 - dist / 180) * 0.25})`;
           ctx.lineWidth = 0.8;
           ctx.stroke();
         }
@@ -91,7 +110,7 @@ export default function Hero() {
       nodes.forEach(n => {
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(56,189,248,0.5)';
+        ctx.fillStyle = `rgba(${rgb},0.5)`;
         ctx.fill();
 
         // Update
@@ -228,12 +247,20 @@ export default function Hero() {
 
           {/* Short bio */}
           <motion.p variants={itemVariants} className="hero-bio">
-            {settings.hero_description ??
-              <>
-                Building intelligent systems quietly.
-                <br />
-                Hyderabad, India → Global reach.
-              </>
+            {settings.hero_description != null
+              ? splitLines(settings.hero_description).map((line, i, arr) => (
+                  <span key={i}>
+                    {line}
+                    {i < arr.length - 1 && <br />}
+                  </span>
+                ))
+              : (
+                <>
+                  Building intelligent systems quietly.
+                  <br />
+                  Hyderabad, India → Global reach.
+                </>
+              )
             }
           </motion.p>
 
@@ -298,6 +325,8 @@ export default function Hero() {
             <EditablePhoto
 
               src={profilePicUrl}
+              fallbackSrc={profilePicFallback}
+              priority
               isAdmin={isAdmin}
               onUpload={uploadPicture}
               alt={`${personal.name} — ${personal.taglines[0]}`}

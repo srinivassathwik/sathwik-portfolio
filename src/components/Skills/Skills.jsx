@@ -22,13 +22,16 @@ const categoryColors = {
   Web:        { bg: 'rgba(165,243,252,0.1)', border: 'rgba(165,243,252,0.3)', text: '#7DD3FC' },
   Database:   { bg: 'rgba(167,139,250,0.1)', border: 'rgba(167,139,250,0.3)', text: '#A78BFA' },
   Tool:       { bg: 'rgba(148,163,184,0.1)', border: 'rgba(148,163,184,0.3)', text: '#94A3B8' },
+  GenAI:      { bg: 'rgba(232,121,249,0.1)', border: 'rgba(232,121,249,0.3)', text: '#E879F9' },
+  Cloud:      { bg: 'rgba(45,212,191,0.1)',  border: 'rgba(45,212,191,0.3)',  text: '#2DD4BF' },
+  Testing:    { bg: 'rgba(250,204,21,0.1)',  border: 'rgba(250,204,21,0.3)',  text: '#FACC15' },
 };
 
 const normalizedFallback = fallbackSkills.map((s, i) => ({ ...s, order_index: i + 1 }));
 
 const SKILL_FIELDS = [
   { key: 'name',     label: 'Skill Name', type: 'text' },
-  { key: 'category', label: 'Category',   type: 'text', hint: 'e.g. AI, Language, Automation, Data, Framework, Platform, Mindset, Web, Database, Tool' },
+  { key: 'category', label: 'Category',   type: 'text', hint: 'e.g. AI, GenAI, Language, Automation, Data, Framework, Platform, Mindset, Web, Database, Cloud, Testing, Tool' },
   { key: 'level',    label: 'Level (%)',  type: 'number', hint: '0-100' },
 ];
 

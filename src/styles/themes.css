@@ -4,235 +4,895 @@
    the inline script in index.html (random per visit, or a
    ?theme= URL override) — see ThemeContext.jsx for the JS side.
 
-   Every theme defines the SAME variable set, so every component
-   that already reads var(--accent) / var(--bg-primary) / etc.
-   re-themes automatically with zero component changes. Only a
-   few bespoke signature touches are added per theme below the
-   variable blocks.
+   Each theme is meant to look like a different designer made it,
+   not like one layout in five colours. Every theme:
+     • defines the SAME variable set (components read var(--accent),
+       var(--bg-primary), … and re-theme automatically), plus
+     • an IDENTITY block further down that changes type, card
+       language, section headings, texture and one signature detail.
+
+   Two are light (Kinetic = Swiss poster, Pearl = editorial
+   magazine) and three are dark (Terminal, Gotham, Voyage).
 
    --accent-gold is reused across themes as "the second special
-   accent" (badges, gradients, code-syntax highlight) — the name
-   is a holdover from the original single-theme site; it isn't
-   literally gold in every theme (it's phosphor-green in
-   Terminal, pink in Kinetic, etc).
+   accent" — the name is a holdover from the original single-theme
+   site; it isn't literally gold in every theme.
 
    Admin-only surfaces (EditModal, AdminBar, MessagesInbox,
    StoryManager) intentionally do NOT use these variables — they
-   stay on a fixed neutral dark skin across all 5 themes, since
-   visitors never see them and a stable editing experience is
-   more useful to the site owner than a themed one.
+   stay on a fixed neutral dark skin across all 5 themes.
+
+   Nothing here changes markup or behaviour; it is all CSS.
    ============================================================ */
 
-/* ── 1. Terminal Precision ─────────────────────────────────
-   Automation/systems-engineering mood. True near-black, warm
-   amber "terminal" accent, monospace promoted to display role,
-   sharp corners, ambient grid + scanline texture. */
+/* ── 1. Terminal — a Unix man page ─────────────────────────
+   Near-black, warm amber, monospace headings, zero radius,
+   dashed rules, no shadows, faint scanlines. */
 [data-theme="terminal"] {
   --bg-primary:    #0A0A0A;
   --bg-primary-rgb: 10, 10, 10;
-  --bg-secondary:  #101010;
-  --bg-card:       #131313;
+  --bg-secondary:  #0E0E0D;
+  --bg-card:       #111110;
   --accent:        #FFB13D;
   --accent-rgb:    255, 177, 61;
   --accent-secondary: #FF8A3D;
   --accent-glow:   rgba(255, 177, 61, 0.15);
-  --accent-gold:   #4ADE80;
-  --accent-gold-rgb: 74, 222, 128;
-  --gold-glow:     rgba(74, 222, 128, 0.12);
-  --text-primary:  #F2F2F0;
-  --text-secondary:#ABABA5;
-  --text-muted:    #6B6B66;
-  --border-subtle: rgba(255, 177, 61, 0.14);
-  --border-card:   rgba(255, 255, 255, 0.08);
-  --glass-bg:      rgba(10, 10, 10, 0.75);
-  --grid-line:     rgba(255, 255, 255, 0.045);
+  --accent-gold:   #7EE787;
+  --accent-gold-rgb: 126, 231, 135;
+  --gold-glow:     rgba(126, 231, 135, 0.12);
+  --text-primary:  #EDEDE8;
+  --text-secondary:#B4B4AC;
+  --text-muted:    #78786F;
+  --border-subtle: rgba(255, 177, 61, 0.28);
+  --border-card:   rgba(255, 177, 61, 0.18);
+  --glass-bg:      rgba(10, 10, 10, 0.94);
+  --grid-line:     rgba(255, 255, 255, 0.035);
+  --ink-rgb:       237, 237, 232;
   --font-display:  'JetBrains Mono', monospace;
-  --font-body:     'Outfit', sans-serif;
+  --font-body:     'IBM Plex Sans', system-ui, sans-serif;
   --font-mono:     'JetBrains Mono', monospace;
+  --heading-transform: none;
+  --heading-style: normal;
+  --radius-card:   0px;
+  --radius-pill:   0px;
+  --transition:    all 0.12s steps(2, end);
+}
+
+/* ── 2. Kinetic — Swiss / International poster (LIGHT) ─────
+   Off-white paper, ink-black type, flat violet/cyan/pink blocks,
+   huge tight grotesk headlines, hard offset shadow on hover. */
+[data-theme="kinetic"] {
+  --bg-primary:    #F2F0EA;
+  --bg-primary-rgb: 242, 240, 234;
+  --bg-secondary:  #E9E6DD;
+  --bg-card:       #FFFFFF;
+  --accent:        #4C1DDB;
+  --accent-rgb:    76, 29, 219;
+  --accent-secondary: #0B7A93;
+  --accent-glow:   rgba(76, 29, 219, 0.12);
+  --accent-gold:   #D61F69;
+  --accent-gold-rgb: 214, 31, 105;
+  --gold-glow:     rgba(214, 31, 105, 0.10);
+  --text-primary:  #111111;
+  --text-secondary:#3A3A3F;
+  --text-muted:    #6B6B72;
+  --border-subtle: rgba(17, 17, 17, 0.55);
+  --border-card:   rgba(17, 17, 17, 0.85);
+  --glass-bg:      rgba(242, 240, 234, 0.96);
+  --grid-line:     rgba(17, 17, 17, 0.05);
+  --ink-rgb:       17, 17, 17;
+  --font-display:  'Bricolage Grotesque', 'Helvetica Neue', sans-serif;
+  --font-body:     'Instrument Sans', 'Helvetica Neue', sans-serif;
+  --font-mono:     'JetBrains Mono', monospace;
+  --heading-transform: none;
+  --heading-style: normal;
+  --radius-card:   0px;
+  --radius-pill:   0px;
+  --transition:    all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── 3. Hyderabad Pearl — editorial magazine (LIGHT) ───────
+   Cream paper, ink type, a Deccan-red accent and antique gold,
+   Fraunces headlines + Newsreader body, hairline rules instead
+   of boxes, drop caps, almost no motion. */
+[data-theme="pearl"] {
+  --bg-primary:    #F4EEE3;
+  --bg-primary-rgb: 244, 238, 227;
+  --bg-secondary:  #EEE6D7;
+  --bg-card:       #F9F4EA;
+  --accent:        #8E2A33;
+  --accent-rgb:    142, 42, 51;
+  --accent-secondary: #9A7640;
+  --accent-glow:   rgba(142, 42, 51, 0.10);
+  --accent-gold:   #2D5B5F;
+  --accent-gold-rgb: 45, 91, 95;
+  --gold-glow:     rgba(45, 91, 95, 0.10);
+  --text-primary:  #1F1A16;
+  --text-secondary:#4A4038;
+  --text-muted:    #85786A;
+  --border-subtle: rgba(31, 26, 22, 0.35);
+  --border-card:   rgba(31, 26, 22, 0.18);
+  --glass-bg:      rgba(244, 238, 227, 0.96);
+  --grid-line:     rgba(31, 26, 22, 0.04);
+  --ink-rgb:       31, 26, 22;
+  --font-display:  'Fraunces', Georgia, serif;
+  --font-body:     'Newsreader', Georgia, serif;
+  --font-mono:     'JetBrains Mono', monospace;
+  --heading-transform: none;
+  --heading-style: normal;
+  --radius-card:   2px;
+  --radius-pill:   2px;
+  --transition:    all 0.5s ease;
+}
+
+/* ── 4. Gotham — noir case file ─────────────────────────────
+   True black, signal yellow, Anton capitals, condensed body,
+   case-file cards with a yellow tab and a hard drop shadow,
+   halftone dots. (Original shapes/colours only — not branded.) */
+[data-theme="gotham"] {
+  --bg-primary:    #070708;
+  --bg-primary-rgb: 7, 7, 8;
+  --bg-secondary:  #0C0C0E;
+  --bg-card:       #121215;
+  --accent:        #F2C400;
+  --accent-rgb:    242, 196, 0;
+  --accent-secondary: #A1A1AA;
+  --accent-glow:   rgba(242, 196, 0, 0.15);
+  --accent-gold:   #E8E8EA;
+  --accent-gold-rgb: 232, 232, 234;
+  --gold-glow:     rgba(242, 196, 0, 0.1);
+  --text-primary:  #EDEDEE;
+  --text-secondary:#A3A3AD;
+  --text-muted:    #6E6E78;
+  --border-subtle: rgba(242, 196, 0, 0.35);
+  --border-card:   rgba(255, 255, 255, 0.09);
+  --glass-bg:      rgba(7, 7, 8, 0.95);
+  --grid-line:     rgba(255, 255, 255, 0.03);
+  --ink-rgb:       237, 237, 238;
+  --font-display:  'Anton', 'Impact', sans-serif;
+  --font-body:     'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif;
+  --font-mono:     'JetBrains Mono', monospace;
+  --heading-transform: uppercase;
+  --heading-style: normal;
+  --radius-card:   0px;
+  --radius-pill:   0px;
+  --transition:    all 0.18s cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+/* ── 5. Voyage — an expedition logbook ──────────────────────
+   Night-ocean navy, brass and signal-red, DM Serif headlines,
+   Space Mono log entries, ticket-stub cards, chart grid and
+   coordinates. (Original shapes/colours only — not branded.) */
+[data-theme="voyage"] {
+  --bg-primary:    #0B1E29;
+  --bg-primary-rgb: 11, 30, 41;
+  --bg-secondary:  #0F2633;
+  --bg-card:       #112B39;
+  --accent:        #E9B44C;
+  --accent-rgb:    233, 180, 76;
+  --accent-secondary: #E0533D;
+  --accent-glow:   rgba(233, 180, 76, 0.16);
+  --accent-gold:   #E0533D;
+  --accent-gold-rgb: 224, 83, 61;
+  --gold-glow:     rgba(224, 83, 61, 0.14);
+  --text-primary:  #F3ECDD;
+  --text-secondary:#BFCACC;
+  --text-muted:    #7F959D;
+  --border-subtle: rgba(233, 180, 76, 0.35);
+  --border-card:   rgba(233, 180, 76, 0.22);
+  --glass-bg:      rgba(11, 30, 41, 0.95);
+  --grid-line:     rgba(233, 180, 76, 0.05);
+  --ink-rgb:       243, 236, 221;
+  --font-display:  'DM Serif Display', Georgia, serif;
+  --font-body:     'Outfit', system-ui, sans-serif;
+  --font-mono:     'Space Mono', 'JetBrains Mono', monospace;
   --heading-transform: none;
   --heading-style: normal;
   --radius-card:   6px;
   --radius-pill:   6px;
+  --transition:    all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ── 2. Kinetic ─────────────────────────────────────────────
-   Motion-first mood. Deep indigo, violet/cyan/pink trio used
-   meaningfully (not decoratively), fully rounded shapes. */
-[data-theme="kinetic"] {
-  --bg-primary:    #0D0A1A;
-  --bg-primary-rgb: 13, 10, 26;
-  --bg-secondary:  #120E22;
-  --bg-card:       #17122B;
-  --accent:        #8B5CF6;
-  --accent-rgb:    139, 92, 246;
-  --accent-secondary: #22D3EE;
-  --accent-glow:   rgba(139, 92, 246, 0.18);
-  --accent-gold:   #EC4899;
-  --accent-gold-rgb: 236, 72, 153;
-  --gold-glow:     rgba(236, 72, 153, 0.14);
-  --text-primary:  #F3F1FA;
-  --text-secondary:#B5AECF;
-  --text-muted:    #766F92;
-  --border-subtle: rgba(139, 92, 246, 0.16);
-  --border-card:   rgba(255, 255, 255, 0.08);
-  --glass-bg:      rgba(13, 10, 26, 0.7);
-  --grid-line:     rgba(139, 92, 246, 0.05);
-  --font-display:  'Space Grotesk', sans-serif;
-  --font-body:     'Outfit', sans-serif;
-  --font-mono:     'JetBrains Mono', monospace;
-  --heading-transform: none;
-  --heading-style: normal;
-  --radius-card:   18px;
-  --radius-pill:   999px;
+
+/* ============================================================
+   SHARED THEME PLUMBING
+   ============================================================ */
+
+/* Section numbers: every .section-label is counted down the page,
+   so each theme can label sections its own way (## 03, No. 03,
+   FILE 03, Leg III…). */
+body { counter-reset: sec; }
+.section-label { counter-increment: sec; }
+/* Some sections hid the label's leading rule; every theme now puts
+   its section number there, so always show it. */
+html[data-theme] .section-label::before { display: inline-block; }
+
+/* Full-page texture layer (scanlines / paper grain / halftone /
+   chart lines). Sits above backgrounds, below nothing clickable. */
+html[data-theme] body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
 }
 
-/* ── 3. Hyderabad Pearl ─────────────────────────────────────
-   Warm, human, unhurried mood. Espresso-dark instead of cold
-   navy, pearl/mauve duotone, italic serif headlines. */
-[data-theme="pearl"] {
-  --bg-primary:    #17130F;
-  --bg-primary-rgb: 23, 19, 15;
-  --bg-secondary:  #1C1712;
-  --bg-card:       #221C16;
-  --accent:        #E8DFD3;
-  --accent-rgb:    232, 223, 211;
-  --accent-secondary: #D4C4A8;
-  --accent-glow:   rgba(232, 223, 211, 0.15);
-  --accent-gold:   #C9A9A6;
-  --accent-gold-rgb: 201, 169, 166;
-  --gold-glow:     rgba(201, 169, 166, 0.12);
-  --text-primary:  #EDE6DB;
-  --text-secondary:#B3A796;
-  --text-muted:    #7A6F5F;
-  --border-subtle: rgba(232, 223, 211, 0.16);
-  --border-card:   rgba(232, 223, 211, 0.10);
-  --glass-bg:      rgba(23, 19, 15, 0.7);
-  --grid-line:     rgba(232, 223, 211, 0.03);
-  --font-display:  'Newsreader', serif;
-  --font-body:     'Outfit', sans-serif;
-  --font-mono:     'JetBrains Mono', monospace;
-  --heading-transform: none;
-  --heading-style: italic;
-  --radius-card:   20px;
-  --radius-pill:   999px;
-}
+/* Static decorative blobs/orbs read as "AI template" — removed in
+   every theme. The canvas constellation stays only in Terminal. */
+html .contact-orb { display: none; }
+[data-theme="kinetic"] .hero-canvas,
+[data-theme="pearl"]   .hero-canvas,
+[data-theme="gotham"]  .hero-canvas,
+[data-theme="voyage"]  .hero-canvas { display: none; }
 
-/* ── 4. Gotham ──────────────────────────────────────────────
-   Dark-vigilante-noir mood (inspired by, not branded as, any
-   franchise — original shapes/colors only, see GuideMascot).
-   True black, signal-yellow accent, condensed uppercase display
-   type, sharp clipped corners. */
-[data-theme="gotham"] {
-  --bg-primary:    #060607;
-  --bg-primary-rgb: 6, 6, 7;
-  --bg-secondary:  #0A0A0B;
-  --bg-card:       #101012;
-  --accent:        #F0C300;
-  --accent-rgb:    240, 195, 0;
-  --accent-secondary: #8A8A94;
-  --accent-glow:   rgba(240, 195, 0, 0.15);
-  --accent-gold:   #D4A600;
-  --accent-gold-rgb: 212, 166, 0;
-  --gold-glow:     rgba(212, 166, 0, 0.1);
-  --text-primary:  #EDEDEE;
-  --text-secondary:#9B9BA5;
-  --text-muted:    #5C5C66;
-  --border-subtle: rgba(240, 195, 0, 0.16);
-  --border-card:   rgba(240, 195, 0, 0.12);
-  --glass-bg:      rgba(6, 6, 7, 0.78);
-  --grid-line:     rgba(255, 255, 255, 0.035);
-  --font-display:  'Archivo Black', sans-serif;
-  --font-body:     'Outfit', sans-serif;
-  --font-mono:     'JetBrains Mono', monospace;
-  --heading-transform: uppercase;
-  --heading-style: normal;
-  --radius-card:   4px;
-  --radius-pill:   4px;
-}
+/* No frosted glass on floating hero chips — solid surfaces instead. */
+.hero-badge, .hero-stat { backdrop-filter: none; }
 
-/* ── 5. Voyage ──────────────────────────────────────────────
-   High-seas adventure mood (inspired by, not branded as, any
-   franchise — original shapes/colors only, see GuideMascot).
-   Ocean-to-shore gradient base, gold/crimson duotone, bouncy
-   rounded display type. */
-[data-theme="voyage"] {
-  --bg-primary:    #0B1F2A;
-  --bg-primary-rgb: 11, 31, 42;
-  --bg-secondary:  #14313F;
-  --bg-card:       #16323f;
-  --accent:        #F2A93B;
-  --accent-rgb:    242, 169, 59;
-  --accent-secondary: #E8442C;
-  --accent-glow:   rgba(242, 169, 59, 0.18);
-  --accent-gold:   #C23A24;
-  --accent-gold-rgb: 194, 58, 36;
-  --gold-glow:     rgba(194, 58, 36, 0.14);
-  --text-primary:  #F4EFE4;
-  --text-secondary:#B8C7CC;
-  --text-muted:    #7C919A;
-  --border-subtle: rgba(242, 169, 59, 0.2);
-  --border-card:   rgba(242, 169, 59, 0.16);
-  --glass-bg:      rgba(11, 31, 42, 0.72);
-  --grid-line:     rgba(242, 169, 59, 0.045);
-  --font-display:  'Baloo 2', sans-serif;
-  --font-body:     'Outfit', sans-serif;
-  --font-mono:     'JetBrains Mono', monospace;
-  --heading-transform: none;
-  --heading-style: normal;
-  --radius-card:   18px;
-  --radius-pill:   999px;
+/* Light themes: things that were drawn for dark backgrounds. */
+[data-theme="kinetic"] .about-code,
+[data-theme="pearl"]   .about-code {
+  background: #1C1916;
+  border-color: #1C1916;
+  color: #EDE6DB;
+  --text-primary: #EDE6DB;
+  --text-muted: #A0968A;
+  --border-card: rgba(255,255,255,0.08);
+}
+[data-theme="kinetic"] .code-header,
+[data-theme="pearl"]   .code-header { background: rgba(255,255,255,0.04); }
+[data-theme="kinetic"] .phil-glow,
+[data-theme="pearl"]   .phil-glow,
+[data-theme="kinetic"] .proj-glow,
+[data-theme="pearl"]   .proj-glow,
+[data-theme="kinetic"] .skill-glow,
+[data-theme="pearl"]   .skill-glow,
+[data-theme="kinetic"] .proj-tilt-glare,
+[data-theme="pearl"]   .proj-tilt-glare { display: none; }
+[data-theme="kinetic"] .prelabel-dot,
+[data-theme="pearl"]   .prelabel-dot,
+[data-theme="kinetic"] .badge-dot,
+[data-theme="pearl"]   .badge-dot,
+[data-theme="kinetic"] .fl-badge-dot,
+[data-theme="pearl"]   .fl-badge-dot { background: #1F9D55; box-shadow: none; }
+/* Category colours are set inline for dark backgrounds — on paper,
+   show the category as plain ink text instead. */
+[data-theme="kinetic"] .skill-category-badge,
+[data-theme="pearl"]   .skill-category-badge {
+  background: transparent !important;
+  border-color: rgba(var(--ink-rgb), 0.35) !important;
+  color: var(--text-secondary) !important;
+}
+[data-theme="kinetic"] .skill-level,
+[data-theme="pearl"]   .skill-level { color: var(--text-muted) !important; }
+[data-theme="kinetic"] .skill-card,
+[data-theme="pearl"]   .skill-card { --c-bg: rgba(var(--accent-rgb), 0.04); }
+
+
+/* Per-project colours (set inline from the CMS) were picked for the
+   old navy theme. Outside Terminal, project accents follow the
+   theme so text stays readable on every background. */
+[data-theme="kinetic"] .project-card :is(.proj-category, .proj-toggle, .detail-label),
+[data-theme="pearl"]   .project-card :is(.proj-category, .proj-toggle, .detail-label),
+[data-theme="gotham"]  .project-card :is(.proj-category, .proj-toggle, .detail-label),
+[data-theme="voyage"]  .project-card :is(.proj-category, .proj-toggle, .detail-label) {
+  color: var(--accent);
+  opacity: 1;
 }
 
 /* ============================================================
-   SIGNATURE TOUCHES — small, additive, per-theme flourishes.
-   These only ADD rules on top of existing component styles;
-   nothing here removes or restructures a component.
+   IDENTITY 1 — TERMINAL (man page)
    ============================================================ */
-
-/* Gotham: clipped corner on primary cards, like a case-file tab */
-[data-theme="gotham"] .project-card,
-[data-theme="gotham"] .svc-card,
-[data-theme="gotham"] .card {
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+[data-theme="terminal"] body::after {
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,0.022) 0 1px, transparent 1px 3px);
 }
-
-/* Voyage: dashed "bounty poster" border on primary cards */
-[data-theme="voyage"] .project-card,
-[data-theme="voyage"] .svc-card {
-  border-style: dashed;
+[data-theme="terminal"] .section-label::before {
+  content: '## ' counter(sec, decimal-leading-zero) ' ──';
+  width: auto; height: auto; background: none;
+  color: var(--text-muted);
 }
+[data-theme="terminal"] .text-gradient,
+[data-theme="terminal"] .text-gradient-gold {
+  background: none;
+  -webkit-text-fill-color: var(--accent);
+  color: var(--accent);
+}
+[data-theme="terminal"] .hero-name-accent {
+  -webkit-text-stroke: 0;
+  color: var(--accent);
+}
+[data-theme="terminal"] .hero-prelabel .prelabel-dash { display: none; }
+[data-theme="terminal"] .hero-prelabel::before {
+  content: '$ whoami —';
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+/* Cards → dashed rule boxes, flat, no lift */
+[data-theme="terminal"] .project-card,
+[data-theme="terminal"] .svc-card,
+[data-theme="terminal"] .phil-card,
+[data-theme="terminal"] .exp-card,
+[data-theme="terminal"] .timeline-card,
+[data-theme="terminal"] .skill-card,
+[data-theme="terminal"] .cert-panel,
+[data-theme="terminal"] .contact-form-wrap,
+[data-theme="terminal"] .about-education,
+[data-theme="terminal"] .trait-chip {
+  background: transparent;
+  border: 1px dashed var(--border-card);
+  border-radius: 0;
+  box-shadow: none;
+}
+[data-theme="terminal"] .project-card:hover,
+[data-theme="terminal"] .svc-card:hover,
+[data-theme="terminal"] .phil-card:hover {
+  border-color: var(--accent);
+  border-style: solid;
+  transform: none;
+  box-shadow: none;
+}
+/* Tech tags → [bracketed] plain text, no pills */
+[data-theme="terminal"] .stack-pill,
+[data-theme="terminal"] .tech-pill {
+  background: none; border: none; padding: 0; color: var(--text-muted);
+}
+[data-theme="terminal"] .stack-pill::before,
+[data-theme="terminal"] .tech-pill::before { content: '['; color: var(--accent); }
+[data-theme="terminal"] .stack-pill::after,
+[data-theme="terminal"] .tech-pill::after  { content: ']'; color: var(--accent); }
+/* Skill bars → segmented block meter */
+[data-theme="terminal"] .skill-bar-wrap { height: 8px; background: rgba(var(--ink-rgb), 0.05); border-radius: 0; }
+[data-theme="terminal"] .skill-bar {
+  border-radius: 0;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 6px, transparent 6px 8px) !important;
+}
+[data-theme="terminal"] .skill-category-badge {
+  background: none !important; border: none !important; padding: 0;
+  color: var(--text-muted) !important;
+}
+[data-theme="terminal"] .skill-category-badge::before { content: '#'; }
+[data-theme="terminal"] .skill-level { color: var(--accent) !important; }
+/* Emoji icons → shell prompts */
+[data-theme="terminal"] .svc-icon,
+[data-theme="terminal"] .trait-icon,
+[data-theme="terminal"] .phil-quote-mark { display: none; }
+[data-theme="terminal"] .trait-chip::before { content: '>'; color: var(--accent); font-family: var(--font-mono); }
+[data-theme="terminal"] .freelance-services { counter-reset: svc; }
+[data-theme="terminal"] .svc-card { counter-increment: svc; }
+[data-theme="terminal"] .svc-card::before {
+  content: '~/services/' counter(svc, decimal-leading-zero);
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-bottom: 0.9rem;
+}
+[data-theme="terminal"] .cta-primary,
+[data-theme="terminal"] .cta-secondary,
+[data-theme="terminal"] .form-submit {
+  font-family: var(--font-mono);
+  border-radius: 0;
+  box-shadow: none;
+}
+[data-theme="terminal"] .cta-primary:hover { box-shadow: none; }
+[data-theme="terminal"] .featured-badge { border-radius: 0; }
 
-/* Pearl: soft shimmering underline on the hero name, echoing
-   the pearl-luster signature from the approved preview */
+
+/* ============================================================
+   IDENTITY 2 — KINETIC (Swiss poster, light)
+   ============================================================ */
+[data-theme="kinetic"] .hero-grid {
+  background-image:
+    linear-gradient(90deg, rgba(17,17,17,0.06) 1px, transparent 1px);
+  background-size: calc(100% / 12) 100%;
+}
+[data-theme="kinetic"] .hero-glow { display: none; }
+[data-theme="kinetic"] .hero-name {
+  font-size: clamp(3.2rem, 11vw, 8.5rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 0.88;
+}
+[data-theme="kinetic"] .hero-name-accent {
+  -webkit-text-stroke: 0;
+  color: var(--accent);
+}
+/* Section headlines go big and tight */
+[data-theme="kinetic"] :is(.skills-title, .proj-section-title, .exp-title, .phil-title,
+  .story-title, .freelance-title, .faq-title, .contact-title, .about-headline) {
+  font-size: clamp(2.4rem, 6.5vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+[data-theme="kinetic"] .text-gradient,
+[data-theme="kinetic"] .text-gradient-gold {
+  background: none;
+  -webkit-text-fill-color: var(--accent);
+  color: var(--accent);
+}
+/* Section label → solid number block */
+[data-theme="kinetic"] .section-label {
+  color: var(--text-primary);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+[data-theme="kinetic"] .section-label::before {
+  content: counter(sec, decimal-leading-zero);
+  width: auto; height: auto;
+  background: var(--accent);
+  color: #fff;
+  padding: 0.15rem 0.45rem;
+  letter-spacing: 0;
+}
+/* Cards → white panels, ink border, hard offset shadow on hover */
+[data-theme="kinetic"] .project-card,
+[data-theme="kinetic"] .svc-card,
+[data-theme="kinetic"] .phil-card,
+[data-theme="kinetic"] .exp-card,
+[data-theme="kinetic"] .timeline-card,
+[data-theme="kinetic"] .skill-card,
+[data-theme="kinetic"] .cert-panel,
+[data-theme="kinetic"] .contact-form-wrap,
+[data-theme="kinetic"] .about-education,
+[data-theme="kinetic"] .trait-chip {
+  background: #fff;
+  border: 1.5px solid #111;
+  border-radius: 0;
+  box-shadow: none;
+}
+[data-theme="kinetic"] .project-card:hover,
+[data-theme="kinetic"] .svc-card:hover,
+[data-theme="kinetic"] .phil-card:hover,
+[data-theme="kinetic"] .skill-card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 4px 4px 0 #111;
+  border-color: #111;
+}
+/* Rotating colour strip on cards — violet / cyan / pink */
+[data-theme="kinetic"] :is(.project-card, .svc-card, .phil-card):nth-child(3n+1) { border-top: 8px solid var(--accent); }
+[data-theme="kinetic"] :is(.project-card, .svc-card, .phil-card):nth-child(3n+2) { border-top: 8px solid var(--accent-secondary); }
+[data-theme="kinetic"] :is(.project-card, .svc-card, .phil-card):nth-child(3n)   { border-top: 8px solid var(--accent-gold); }
+[data-theme="kinetic"] .stack-pill,
+[data-theme="kinetic"] .tech-pill {
+  background: transparent;
+  border: 1px solid #111;
+  border-radius: 0;
+  color: #111;
+}
+[data-theme="kinetic"] .skill-bar-wrap { height: 6px; background: #E4E1D8; border-radius: 0; }
+[data-theme="kinetic"] .skill-bar { border-radius: 0; background: #111 !important; }
+[data-theme="kinetic"] .skill-card:nth-child(3n+1) .skill-bar { background: var(--accent) !important; }
+[data-theme="kinetic"] .skill-card:nth-child(3n+2) .skill-bar { background: var(--accent-secondary) !important; }
+[data-theme="kinetic"] .skill-card:nth-child(3n)   .skill-bar { background: var(--accent-gold) !important; }
+/* Emoji → big index numbers */
+[data-theme="kinetic"] .svc-icon,
+[data-theme="kinetic"] .trait-icon,
+[data-theme="kinetic"] .phil-quote-mark { display: none; }
+[data-theme="kinetic"] .freelance-services { counter-reset: svc; }
+[data-theme="kinetic"] .svc-card { counter-increment: svc; }
+[data-theme="kinetic"] .svc-card::before {
+  content: counter(svc, decimal-leading-zero);
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2.6rem;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  margin-bottom: 0.75rem;
+}
+[data-theme="kinetic"] .cta-primary,
+[data-theme="kinetic"] .form-submit {
+  background: #111;
+  color: #F2F0EA;
+  border-radius: 0;
+}
+[data-theme="kinetic"] .cta-primary:hover {
+  background: var(--accent);
+  filter: none;
+  box-shadow: 4px 4px 0 #111;
+  transform: translate(-2px, -2px);
+}
+[data-theme="kinetic"] .cta-secondary { border: 1.5px solid #111; color: #111; border-radius: 0; }
+[data-theme="kinetic"] .featured-badge {
+  background: var(--accent-gold); color: #fff; border: none; border-radius: 0;
+}
+[data-theme="kinetic"] .hero-photo-placeholder { border: 1.5px solid #111; border-radius: 0; box-shadow: 10px 10px 0 var(--accent-gold); }
+[data-theme="kinetic"] .hero-photo-ring { display: none; }
+[data-theme="kinetic"] .hero-badge,
+[data-theme="kinetic"] .hero-stat { background: #fff; border: 1.5px solid #111; border-radius: 0; }
+
+
+/* ============================================================
+   IDENTITY 3 — PEARL (editorial magazine, light)
+   ============================================================ */
+/* Paper grain */
+[data-theme="pearl"] body::after {
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 0 0.2 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-theme="pearl"] body { font-size: 1.06rem; }
+[data-theme="pearl"] .hero-grid,
+[data-theme="pearl"] .hero-glow,
+[data-theme="pearl"] .hero-photo-ring { display: none; }
+/* Sections separated by a printed rule */
+[data-theme="pearl"] main > .section { border-top: 1px solid rgba(var(--ink-rgb), 0.14); }
+[data-theme="pearl"] .hero-name {
+  font-weight: 400;
+  font-variation-settings: 'opsz' 144;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
 [data-theme="pearl"] .hero-name-accent {
-  position: relative;
+  -webkit-text-stroke: 0;
+  color: var(--accent);
+  font-style: italic;
 }
-[data-theme="pearl"] .hero-name-accent::after {
+[data-theme="pearl"] .hero-prelabel .prelabel-dash { display: none; }
+[data-theme="pearl"] .hero-prelabel::before {
+  content: 'Hyderabad · Vol. XXVI —';
+  font-family: var(--font-display);
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.95rem;
+  color: var(--accent);
+}
+[data-theme="pearl"] .tagline-prefix,
+[data-theme="pearl"] .tagline-cursor { display: none; }
+[data-theme="pearl"] .tagline-text { font-family: var(--font-display); font-style: italic; }
+[data-theme="pearl"] :is(.skills-title, .proj-section-title, .exp-title, .phil-title,
+  .story-title, .freelance-title, .faq-title, .contact-title, .about-headline) {
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+[data-theme="pearl"] .text-gradient,
+[data-theme="pearl"] .text-gradient-gold {
+  background: none;
+  -webkit-text-fill-color: var(--accent);
+  color: var(--accent);
+  font-style: italic;
+}
+[data-theme="pearl"] .section-label {
+  font-family: var(--font-display);
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-size: 1rem;
+  color: var(--accent);
+}
+[data-theme="pearl"] .section-label::before {
+  content: 'No. ' counter(sec, decimal-leading-zero) ' —';
+  width: auto; height: auto; background: none;
+  font-style: normal;
+  color: var(--text-muted);
+}
+/* Cards → no boxes; hairline rule on top, like magazine columns */
+[data-theme="pearl"] .project-card,
+[data-theme="pearl"] .svc-card,
+[data-theme="pearl"] .phil-card,
+[data-theme="pearl"] .exp-card,
+[data-theme="pearl"] .timeline-card,
+[data-theme="pearl"] .cert-panel {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--text-primary);
+  border-radius: 0;
+  box-shadow: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+[data-theme="pearl"] .project-card:hover,
+[data-theme="pearl"] .svc-card:hover,
+[data-theme="pearl"] .phil-card:hover { transform: none; box-shadow: none; }
+[data-theme="pearl"] .skill-card,
+[data-theme="pearl"] .contact-form-wrap,
+[data-theme="pearl"] .about-education,
+[data-theme="pearl"] .trait-chip {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 2px;
+}
+[data-theme="pearl"] .proj-title,
+[data-theme="pearl"] .svc-title { font-size: 1.45rem; font-weight: 500; }
+[data-theme="pearl"] .phil-quote { font-style: italic; font-weight: 400; font-size: 1.5rem; }
+[data-theme="pearl"] .phil-quote-mark {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  line-height: 0.6;
+  color: var(--accent);
+  opacity: 1;
+}
+[data-theme="pearl"] .phil-icon,
+[data-theme="pearl"] .svc-icon,
+[data-theme="pearl"] .trait-icon { display: none; }
+/* Drop cap on the first About paragraph */
+[data-theme="pearl"] .about-para:first-of-type::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-size: 3.8em;
+  line-height: 0.85;
+  padding: 0.06em 0.12em 0 0;
+  color: var(--accent);
+}
+[data-theme="pearl"] .stack-pill,
+[data-theme="pearl"] .tech-pill {
+  background: none; border: none; padding: 0;
+  font-family: var(--font-body); font-style: italic; letter-spacing: 0;
+  font-size: 0.85rem; color: var(--text-muted);
+}
+[data-theme="pearl"] .stack-pill:not(:last-child)::after,
+[data-theme="pearl"] .tech-pill:not(:last-child)::after { content: ' ·'; }
+[data-theme="pearl"] .skill-bar-wrap { height: 1px; background: rgba(var(--ink-rgb), 0.15); }
+[data-theme="pearl"] .skill-bar { height: 3px; margin-top: -1px; background: var(--accent) !important; }
+[data-theme="pearl"] .cta-primary,
+[data-theme="pearl"] .form-submit {
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  border-radius: 2px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+[data-theme="pearl"] .cta-primary:hover { background: var(--accent); filter: none; box-shadow: none; }
+[data-theme="pearl"] .cta-secondary { border-color: var(--text-primary); border-radius: 2px; }
+/* Photo framed like a printed portrait with a caption rule */
+[data-theme="pearl"] .hero-photo-placeholder {
+  border: 1px solid var(--text-primary);
+  border-radius: 0;
+  padding: 10px;
+  background: var(--bg-card);
+}
+[data-theme="pearl"] .hero-badge,
+[data-theme="pearl"] .hero-stat {
+  background: var(--bg-primary);
+  border: 1px solid var(--text-primary);
+  border-radius: 0;
+}
+[data-theme="pearl"] .featured-badge {
+  border: none; background: none; color: var(--accent);
+  font-family: var(--font-display); font-style: italic; text-transform: none;
+  letter-spacing: 0; font-size: 0.85rem;
+}
+[data-theme="pearl"] .about-photo .editable-photo img { filter: sepia(0.12) contrast(1.02); }
+
+
+/* ============================================================
+   IDENTITY 4 — GOTHAM (noir case file)
+   ============================================================ */
+/* Halftone dots */
+[data-theme="gotham"] body::after {
+  background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1.2px);
+  background-size: 5px 5px;
+}
+[data-theme="gotham"] .hero-glow { display: none; }
+/* Hazard band at the base of the hero */
+[data-theme="gotham"] .hero::after {
   content: '';
   position: absolute;
-  left: 0; right: 0; bottom: -4px;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--accent), var(--accent-gold), var(--accent), transparent);
-  background-size: 200% 100%;
-  animation: pearlShimmer 4s ease-in-out infinite;
+  left: 0; right: 0; bottom: 0;
+  height: 10px;
+  background: repeating-linear-gradient(-45deg, var(--accent) 0 14px, #000 14px 28px);
+  z-index: 1;
 }
-@keyframes pearlShimmer {
-  0%, 100% { background-position: 0% 0; }
-  50%       { background-position: 100% 0; }
+[data-theme="gotham"] .hero-name {
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.04;
+  font-size: clamp(3.4rem, 9vw, 7.5rem);
 }
-
-/* Terminal: blinking block cursor after the hero name */
-[data-theme="terminal"] .hero-name::after {
-  content: '';
-  display: inline-block;
-  width: 0.5em;
-  height: 0.85em;
+[data-theme="gotham"] :is(.skills-title, .proj-section-title, .exp-title, .phil-title,
+  .story-title, .freelance-title, .faq-title, .contact-title, .about-headline,
+  .proj-title, .svc-title, .exp-role, .timeline-card-title, .phil-quote) {
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+/* The accent word is printed on yellow tape */
+[data-theme="gotham"] .hero-name-accent,
+[data-theme="gotham"] .text-gradient,
+[data-theme="gotham"] .text-gradient-gold {
+  -webkit-text-stroke: 0;
+  /* tape only as tall as the capitals, so it never covers the lines
+     above/below */
+  background: linear-gradient(transparent 14%, var(--accent) 14%, var(--accent) 90%, transparent 90%);
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: #000;
+  color: #000;
+  padding: 0 0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* Section label → evidence tag */
+[data-theme="gotham"] .section-label {
   background: var(--accent);
-  margin-left: 0.15em;
-  vertical-align: -0.1em;
-  animation: termBlink 1s step-end infinite;
+  color: #000;
+  padding: 0.2rem 0.6rem;
+  font-weight: 700;
 }
-@keyframes termBlink { 50% { opacity: 0; } }
+[data-theme="gotham"] .section-label::before {
+  content: 'FILE ' counter(sec, decimal-leading-zero) ' /';
+  width: auto; height: auto; background: none;
+}
+/* Case-file cards: yellow tab on top, hard black drop shadow */
+[data-theme="gotham"] .project-card,
+[data-theme="gotham"] .svc-card,
+[data-theme="gotham"] .phil-card,
+[data-theme="gotham"] .exp-card,
+[data-theme="gotham"] .timeline-card,
+[data-theme="gotham"] .cert-panel,
+[data-theme="gotham"] .contact-form-wrap {
+  border-radius: 0;
+  border: 1px solid rgba(255,255,255,0.09);
+  border-top: 3px solid var(--accent);
+  box-shadow: 8px 8px 0 #000;
+  clip-path: none;
+}
+[data-theme="gotham"] .project-card:hover,
+[data-theme="gotham"] .svc-card:hover,
+[data-theme="gotham"] .phil-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 11px 11px 0 #000;
+}
+[data-theme="gotham"] .projects-section .project-card::before {
+  content: 'CASE #' counter(case, decimal-leading-zero);
+  counter-increment: case;
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  margin-bottom: 0.6rem;
+}
+[data-theme="gotham"] .projects-section { counter-reset: case; }
+[data-theme="gotham"] .featured-badge {
+  background: none;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  border-radius: 0;
+  transform: rotate(-4deg);
+  font-weight: 700;
+}
+[data-theme="gotham"] .skill-card,
+[data-theme="gotham"] .trait-chip,
+[data-theme="gotham"] .about-education { border-radius: 0; }
+[data-theme="gotham"] .stack-pill,
+[data-theme="gotham"] .tech-pill {
+  border-radius: 0;
+  background: transparent;
+  text-transform: uppercase;
+}
+[data-theme="gotham"] .svc-icon,
+[data-theme="gotham"] .trait-icon,
+[data-theme="gotham"] .phil-quote-mark { display: none; }
+[data-theme="gotham"] .trait-chip::before { content: '■'; color: var(--accent); font-size: 0.6em; }
+[data-theme="gotham"] .skill-bar { border-radius: 0; background: var(--accent) !important; }
+[data-theme="gotham"] .skill-category-badge { border-radius: 0 !important; }
+[data-theme="gotham"] .cta-primary,
+[data-theme="gotham"] .form-submit {
+  border-radius: 0;
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  box-shadow: 5px 5px 0 #000, 5px 5px 0 1px var(--accent);
+}
+[data-theme="gotham"] .cta-primary:hover { box-shadow: 2px 2px 0 #000; transform: translate(3px,3px); filter: none; }
+[data-theme="gotham"] .cta-secondary { border-radius: 0; text-transform: uppercase; letter-spacing: 0.1em; }
+[data-theme="gotham"] .hero-photo-placeholder {
+  border-radius: 0;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-top: 3px solid var(--accent);
+  box-shadow: 10px 10px 0 #000;
+}
+[data-theme="gotham"] .hero-photo-placeholder img { filter: grayscale(1) contrast(1.15); }
+[data-theme="gotham"] .hero-photo-ring { display: none; }
+[data-theme="gotham"] .hero-badge,
+[data-theme="gotham"] .hero-stat { border-radius: 0; background: #000; border: 1px solid var(--accent); }
+
+
+/* ============================================================
+   IDENTITY 5 — VOYAGE (expedition logbook)
+   ============================================================ */
+/* Chart contour lines */
+[data-theme="voyage"] body::after {
+  opacity: 0.55;
+  background-image:
+    repeating-radial-gradient(ellipse 120% 80% at 85% 10%, transparent 0 38px, rgba(233,180,76,0.05) 38px 39px),
+    repeating-radial-gradient(ellipse 90% 70% at 10% 90%, transparent 0 46px, rgba(243,236,221,0.035) 46px 47px);
+}
+[data-theme="voyage"] .hero-glow { display: none; }
+[data-theme="voyage"] .hero-grid {
+  background-image:
+    linear-gradient(rgba(233,180,76,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(233,180,76,0.07) 1px, transparent 1px);
+  background-size: 120px 120px;
+}
+/* Coordinates printed on the chart */
+[data-theme="voyage"] .hero-content::before {
+  content: '17.385° N  ·  78.487° E  —  HYDERABAD';
+  position: absolute;
+  top: 5.2rem;
+  left: 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.25em;
+  color: var(--text-muted);
+}
+[data-theme="voyage"] .hero-name { font-weight: 400; letter-spacing: -0.01em; line-height: 0.98; }
+[data-theme="voyage"] .hero-name-accent {
+  -webkit-text-stroke: 0;
+  color: var(--accent);
+  font-style: italic;
+}
+[data-theme="voyage"] :is(.skills-title, .proj-section-title, .exp-title, .phil-title,
+  .story-title, .freelance-title, .faq-title, .contact-title, .about-headline,
+  .proj-title, .svc-title, .exp-role, .timeline-card-title) { font-weight: 400; }
+[data-theme="voyage"] .text-gradient,
+[data-theme="voyage"] .text-gradient-gold {
+  background: none;
+  -webkit-text-fill-color: var(--accent);
+  color: var(--accent);
+  font-style: italic;
+}
+[data-theme="voyage"] .section-label::before {
+  content: 'Leg ' counter(sec, upper-roman) '  ✦';
+  width: auto; height: auto; background: none;
+  color: var(--accent-secondary);
+}
+/* Ticket-stub cards: double brass rule + punched notches */
+[data-theme="voyage"] .project-card,
+[data-theme="voyage"] .svc-card,
+[data-theme="voyage"] .exp-card,
+[data-theme="voyage"] .cert-panel {
+  border: 3px double rgba(233,180,76,0.45);
+  border-radius: 6px;
+  -webkit-mask:
+    radial-gradient(circle 11px at 0 4.4rem, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 11px at 100% 4.4rem, transparent 98%, #000) right / 51% 100% no-repeat;
+          mask:
+    radial-gradient(circle 11px at 0 4.4rem, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 11px at 100% 4.4rem, transparent 98%, #000) right / 51% 100% no-repeat;
+  box-shadow: none;
+}
+[data-theme="voyage"] .phil-card,
+[data-theme="voyage"] .timeline-card,
+[data-theme="voyage"] .contact-form-wrap { border: 1px solid var(--border-card); }
+/* Featured = a red port-of-call stamp */
+[data-theme="voyage"] .featured-badge {
+  color: var(--accent-secondary);
+  border: 2px solid var(--accent-secondary);
+  background: transparent;
+  border-radius: 4px;
+  transform: rotate(-8deg);
+  font-weight: 700;
+  opacity: 0.9;
+}
+[data-theme="voyage"] .svc-icon,
+[data-theme="voyage"] .trait-icon { display: none; }
+[data-theme="voyage"] .trait-chip::before { content: '✦'; font-size: 0.75em; color: var(--accent); }
+[data-theme="voyage"] .phil-quote-mark { font-family: var(--font-display); color: var(--accent); }
+[data-theme="voyage"] .freelance-services { counter-reset: svc; }
+[data-theme="voyage"] .svc-card { counter-increment: svc; }
+[data-theme="voyage"] .svc-card::before {
+  content: 'Port of call ' counter(svc, decimal-leading-zero);
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-secondary);
+  margin-bottom: 1rem;
+}
+[data-theme="voyage"] .stack-pill,
+[data-theme="voyage"] .tech-pill { border-style: dashed; background: transparent; }
+[data-theme="voyage"] .skill-bar {
+  background: repeating-linear-gradient(90deg, var(--accent) 0 10px, transparent 10px 14px) !important;
+}
+[data-theme="voyage"] .cta-primary { border-radius: 6px; }
+[data-theme="voyage"] .cta-secondary { border-style: dashed; border-radius: 6px; }
+[data-theme="voyage"] .hero-photo-placeholder { border: 3px double rgba(233,180,76,0.55); border-radius: 6px; }
+[data-theme="voyage"] .hero-photo-ring { border-style: dashed; }
+
 
 /* ============================================================
    HERO SIGNATURE FLOURISH (.hero-theme-fx) — one per theme,
@@ -258,33 +918,44 @@
   animation: scan-line 7s linear infinite;
 }
 
-/* Kinetic: morphing conic-gradient blob */
+/* Kinetic: flat Swiss-poster geometry — a pink disc and a cyan bar,
+   no blur, slowly drifting. */
 [data-theme="kinetic"] .hero-theme-fx::before {
   content: '';
   position: absolute;
-  top: -10%; right: -8%;
-  width: 46vw;
-  height: 46vw;
-  max-width: 520px;
-  max-height: 520px;
-  background: conic-gradient(from 0deg, var(--accent), var(--accent-secondary), var(--accent-gold), var(--accent));
-  filter: blur(90px);
-  opacity: 0.28;
-  animation: kineticMorph 9s ease-in-out infinite;
+  top: 12%; right: -6vw;
+  width: 34vw; height: 34vw;
+  max-width: 460px; max-height: 460px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  opacity: 0.9;
+  animation: kineticDrift 14s ease-in-out infinite;
 }
+[data-theme="kinetic"] .hero-theme-fx::after {
+  content: '';
+  position: absolute;
+  bottom: 14%; right: 18vw;
+  width: 22vw; max-width: 300px;
+  height: 18px;
+  background: var(--accent-secondary);
+  animation: kineticDrift 10s ease-in-out infinite reverse;
+}
+@keyframes kineticDrift {
+  0%, 100% { transform: translate(0, 0); }
+  50%       { transform: translate(-18px, 14px); }
+}
+/* kept for the loader */
 @keyframes kineticMorph {
   0%, 100% { border-radius: 42% 58% 65% 35% / 45% 45% 55% 55%; transform: rotate(0deg) scale(1); }
   50%       { border-radius: 65% 35% 42% 58% / 55% 62% 38% 45%; transform: rotate(35deg) scale(1.08); }
 }
 
-/* Pearl: soft warm glow, upper right */
+/* Pearl: a thin printed frame, like a magazine cover margin */
 [data-theme="pearl"] .hero-theme-fx::before {
   content: '';
   position: absolute;
-  top: -10%; right: -5%;
-  width: 50vw;
-  height: 50vw;
-  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.08), transparent 65%);
+  inset: 5.5rem 1.25rem 1.25rem;
+  border: 1px solid rgba(var(--ink-rgb), 0.18);
 }
 
 /* Gotham: sweeping searchlight beam over a night sky */
@@ -305,12 +976,107 @@
   50%       { transform: translateX(-50%) rotate(14deg); }
 }
 
-/* Voyage: warm horizon gradient wash at the base */
+/* Voyage: a compass rose drawn in brass, bottom right */
 [data-theme="voyage"] .hero-theme-fx::before {
   content: '';
   position: absolute;
-  left: 0; right: 0; bottom: 0;
-  height: 45%;
-  background: linear-gradient(180deg, transparent, rgba(var(--accent-gold-rgb), 0.10));
+  right: 4vw; bottom: 6vh;
+  width: 180px; height: 180px;
+  opacity: 0.22;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23E9B44C' stroke-width='0.8'%3E%3Ccircle cx='50' cy='50' r='46'/%3E%3Ccircle cx='50' cy='50' r='38' stroke-dasharray='1 3'/%3E%3Cpath d='M50 4 L56 44 L96 50 L56 56 L50 96 L44 56 L4 50 L44 44 Z'/%3E%3Cpath d='M50 22 L53 47 L78 50 L53 53 L50 78 L47 53 L22 50 L47 47 Z' fill='%23E9B44C' fill-opacity='0.35'/%3E%3Ctext x='47.5' y='14' font-size='8' fill='%23E9B44C' stroke='none' font-family='serif'%3EN%3C/text%3E%3C/svg%3E") no-repeat center / contain;
+  animation: voyageBob 9s ease-in-out infinite;
+}
+@keyframes voyageBob {
+  0%, 100% { transform: rotate(-4deg); }
+  50%       { transform: rotate(4deg); }
 }
 
+/* ============================================================
+   LOADER SIGNATURE FLOURISH (.loader-theme-fx) — sets the mood
+   for the theme that's about to appear.
+   ============================================================ */
+[data-theme="terminal"] .loader-theme-fx::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 65vw; height: 65vw;
+  max-width: 680px; max-height: 680px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.22), transparent 65%);
+  animation: loaderPulse 2.4s ease-in-out infinite;
+}
+
+[data-theme="kinetic"] .loader-theme-fx::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 40vw; height: 40vw;
+  max-width: 380px; max-height: 380px;
+  transform: translate(-30%, -60%);
+  border-radius: 50%;
+  background: var(--accent-gold);
+  opacity: 0.18;
+  animation: loaderPulse 2s ease-in-out infinite;
+}
+
+[data-theme="pearl"] .loader-theme-fx::before {
+  content: '';
+  position: absolute;
+  inset: 1.25rem;
+  border: 1px solid rgba(var(--ink-rgb), 0.2);
+  animation: loaderPulse 3.2s ease-in-out infinite;
+}
+
+[data-theme="gotham"] .loader-theme-fx::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  left: 50%;
+  width: 50vw;
+  max-width: 600px;
+  height: 120vh;
+  background: conic-gradient(from 180deg at 50% 0%, transparent 70deg, rgba(var(--accent-rgb), 0.32) 90deg, transparent 110deg);
+  transform: translateX(-50%);
+  animation: gothamSweep 3s ease-in-out infinite;
+}
+
+[data-theme="voyage"] .loader-theme-fx::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 60%;
+  background: linear-gradient(180deg, transparent, rgba(var(--accent-gold-rgb), 0.22));
+  animation: loaderPulse 4s ease-in-out infinite;
+}
+
+@keyframes loaderPulse {
+  0%, 100% { opacity: 0.45; }
+  50%       { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-theme-fx::before,
+  .hero-theme-fx::after,
+  .loader-theme-fx::before { animation: none !important; }
+}
+
+
+/* ============================================================
+   PHONE ADJUSTMENTS for the theme flourishes
+   ============================================================ */
+@media (max-width: 600px) {
+  /* Disc tucked into the empty space to the right of the name */
+  [data-theme="kinetic"] .hero-theme-fx::before {
+    top: 40%; bottom: auto;
+    right: -16vw;
+    width: 40vw; height: 40vw;
+    opacity: 0.9;
+  }
+  [data-theme="kinetic"] .hero-theme-fx::after { bottom: 2.5rem; right: 1.25rem; width: 26vw; height: 10px; }
+  [data-theme="kinetic"] .cta-secondary { background: var(--bg-primary); }
+  [data-theme="pearl"] .hero-theme-fx::before { inset: 4.75rem 0.6rem 0.6rem; }
+  [data-theme="voyage"] .hero-content::before { display: none; }
+  [data-theme="voyage"] .hero-theme-fx::before { width: 120px; height: 120px; bottom: 3.5rem; }
+  [data-theme="kinetic"] .section-label::before,
+  [data-theme="gotham"] .section-label { letter-spacing: 0.1em; }
+}

@@ -6,8 +6,9 @@
 
 ## About
 - Portfolio: https://sathwik-portfolio-web.onrender.com/
-- Focus areas: AI automation, prompt engineering, LLM engineering, Python,
-  React, full-stack web development
+- Focus areas: AI automation, generative AI, prompt engineering, LLM
+  engineering (RAG, ReAct, multi-agent systems), Python, Playwright web
+  scraping, React, Supabase, full-stack web development
 - Currently: Software Developer & AI Engineer at Aorzon Technologies
 - Location: Hyderabad, Telangana, India
 - Contact: srinivassathwikmaddali@gmail.com

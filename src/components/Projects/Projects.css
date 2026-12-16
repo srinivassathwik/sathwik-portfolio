@@ -194,7 +194,7 @@
   letter-spacing: 0.08em;
   padding: 2px 8px;
   border-radius: var(--radius-pill);
-  background: rgba(255,255,255,0.04);
+  background: rgba(var(--ink-rgb), 0.04);
   border: 1px solid var(--border-card);
   color: var(--text-muted);
 }
@@ -237,4 +237,15 @@
 @media (max-width: 768px) {
   .proj-featured-grid { grid-template-columns: 1fr; }
   .proj-grid          { grid-template-columns: 1fr; }
+}
+
+/* The absolutely-positioned "Featured" badge used to sit on top of
+   the year/client line — reserve room for it. */
+.project-card.featured .proj-meta { padding-right: 6.5rem; }
+
+@media (max-width: 600px) {
+  .project-card { padding: 1.5rem 1.25rem; }
+  .proj-title { font-size: 1.15rem; }
+  .proj-footer { gap: 1rem; }
+  .proj-toggle, .proj-link { min-height: 44px; display: inline-flex; align-items: center; }
 }

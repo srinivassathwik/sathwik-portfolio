@@ -8,19 +8,58 @@
    "Change photo" appears — clicking opens a file picker and
    uploads the chosen image via uploadPicture().
 
+   Resilient loading: if the image fails (flaky network, CDN
+   hiccup, ISP block on the image host) it retries once with a
+   cache-busting query, then tries `fallbackSrc` (a copy bundled
+   with the site), and only then shows the placeholder.
+
    Props:
      src         : current image URL (or null)
-     placeholder : JSX to show when src is null
+     fallbackSrc : optional local copy to use if `src` fails / is null
+     placeholder : JSX to show when no image can be shown
      isAdmin     : boolean
      onUpload    : async (file) => { url?, error? }
      alt         : alt text for the <img>
+     priority    : true for the above-the-fold (hero) photo
    ============================================================ */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import './EditablePhoto.css';
 
-export default function EditablePhoto({ src, placeholder, isAdmin, onUpload, alt }) {
+function withBuster(url) {
+  const sep = url.includes('?') ? '&' : '?';
+  return `${url}${sep}r=${Date.now()}`;
+}
+
+export default function EditablePhoto({
+  src, fallbackSrc, placeholder, isAdmin, onUpload, alt, priority = false,
+}) {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState(null);
+  // stage: 0 = src, 1 = src retried, 2 = fallbackSrc, 3 = give up
+  const [stage, setStage] = useState(src ? 0 : 2);
+  const [retryUrl, setRetryUrl] = useState(null);
+
+  // New URL (e.g. after an upload or once the lookup succeeds) → start over.
+  useEffect(() => {
+    setStage(src ? 0 : 2);
+    setRetryUrl(null);
+  }, [src]);
+
+  let current = null;
+  if (stage === 0) current = src;
+  else if (stage === 1) current = retryUrl;
+  else if (stage === 2) current = fallbackSrc || null;
+
+  const handleError = () => {
+    if (stage === 0 && src) {
+      setRetryUrl(withBuster(src));
+      setStage(1);
+    } else if (stage <= 1 && fallbackSrc) {
+      setStage(2);
+    } else {
+      setStage(3);
+    }
+  };
 
   const handleFileChange = async (e) => {
     const file = e.target.files?.[0];
@@ -37,10 +76,22 @@ export default function EditablePhoto({ src, placeholder, isAdmin, onUpload, alt
     e.target.value = '';
   };
 
+  const hasImage = Boolean(current);
+
   return (
     <div className="editable-photo">
-      {src ? (
-        <img src={src} alt={alt} />
+      {hasImage ? (
+        <img
+          key={current}
+          src={current}
+          alt={alt}
+          onError={handleError}
+          decoding="async"
+          loading={priority ? 'eager' : 'lazy'}
+          // Lowercase HTML attribute: React 18 warns on `fetchPriority`,
+          // and the spread keeps the lint rule from flagging it.
+          {...{ fetchpriority: priority ? 'high' : 'auto' }}
+        />
       ) : (
         placeholder
       )}

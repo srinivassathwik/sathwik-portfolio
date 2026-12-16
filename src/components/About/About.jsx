@@ -19,7 +19,7 @@ const fadeUp = (delay = 0) => ({
 export default function About() {
   const ref    = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-100px' });
-  const { url: profilePicUrl, uploadPicture } = useProfilePicture();
+  const { url: profilePicUrl, fallbackUrl: profilePicFallback, uploadPicture } = useProfilePicture();
   const { isAdmin } = useAdmin();
   const { settings } = useSiteSettingsContext();
   const [editing, setEditing] = useState(false);
@@ -56,6 +56,7 @@ export default function About() {
             >
               <EditablePhoto
                 src={profilePicUrl}
+                fallbackSrc={profilePicFallback}
                 isAdmin={isAdmin}
                 onUpload={uploadPicture}
                 alt={personal.firstName}

@@ -3,13 +3,26 @@
    ============================================================ */
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useThemeContext } from '../../context/ThemeContext';
 import './Loader.css';
 
 const letters = "SRINIVAS SATHWIK MADDALI".split('');
 
+// One tagline per theme — same spot as the original fixed string,
+// just themed. Terminal keeps the original wording unchanged.
+const TAGLINES = {
+  terminal: 'Initializing workspace...',
+  kinetic:  'Warming up the motion engine...',
+  pearl:    'Setting the mood, gently...',
+  gotham:   'The city is quiet. Not for long.',
+  voyage:   'Setting a course for the horizon.',
+};
+
 export default function Loader({ onComplete }) {
   const [progress, setProgress] = useState(0);
   const [phase, setPhase]       = useState('count'); // 'count' | 'exit'
+  const { theme } = useThemeContext();
+  const tagline = TAGLINES[theme] || TAGLINES.terminal;
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -37,6 +50,9 @@ export default function Loader({ onComplete }) {
         >
           {/* Scan line */}
           <div className="loader-scan" />
+
+          {/* Per-theme background flourish, same idea as the hero's */}
+          <div className="loader-theme-fx" aria-hidden="true" />
 
           {/* Logo letters */}
           <div className="loader-name">
@@ -69,7 +85,7 @@ export default function Loader({ onComplete }) {
 
           {/* Bottom line */}
           <div className="loader-tag font-mono">
-            Initializing workspace...
+            {tagline}
           </div>
         </motion.div>
       )}

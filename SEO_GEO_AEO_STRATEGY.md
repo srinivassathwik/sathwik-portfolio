@@ -1,5 +1,46 @@
 # SEO / GEO / AEO Strategy
 
+## Update — Dec 2026
+
+**Done in code**
+- **AI crawlers can now read the site.** ChatGPT search (OAI-SearchBot,
+  ChatGPT-User), Claude (Claude-SearchBot, Claude-User) and Perplexity
+  (PerplexityBot) do not run JavaScript, so they used to see an empty page.
+  `seo-static.js` now writes a plain-HTML copy of the content (about 1,000
+  words) into `index.html` at build time. It is generated from
+  `src/data/portfolioData.js` and `faqData.js`, so it can't drift from what
+  the site shows. React replaces it on load.
+- **Answer-first opening sentence** in that HTML: name, role, employer,
+  city and specialities, which is the form AI answers quote.
+- **Structured data**: `ProfilePage` (Google's type for a page about one
+  person) wraps `Person`. `Person` gained `hasOccupation`, `alumniOf`,
+  `knowsLanguage` and a fuller `knowsAbout`. FAQPage and Service JSON-LD
+  are now also in the static HTML.
+- **robots.txt** names the AI search bots explicitly. **sitemap.xml**
+  lastmod has been updated. **llms.txt** has been refreshed; it's harmless,
+  but almost no crawler reads it, so don't spend more time on it.
+
+**Still on you (highest impact first)**
+1. **Google Search Console** + **Bing Webmaster Tools**: verify the site,
+   submit `sitemap.xml`, and run URL Inspection on the homepage. ChatGPT
+   leans partly on Bing.
+2. **Custom domain** (e.g. `sathwikmaddali.dev`): 301-redirect the
+   onrender URL to it, then update the canonical, OG tags, `sameAs` and
+   the sitemap.
+3. **Same name and title everywhere**: LinkedIn, GitHub, X, dev.to and so
+   on should use "Srinivas Sathwik Maddali — Software Developer & AI
+   Engineer, Aorzon Technologies" and link back to the portfolio. Add
+   every profile to `sameAs`.
+4. **Specific numbers in project write-ups** (time saved, records
+   scraped, users reached). In the GEO study, adding statistics and
+   quotations was what most improved how often AI answers cite a page.
+5. **The hero line** "Building intelligent systems quietly." is vague. Set
+   a concrete one-liner in the admin Hero editor.
+6. Bump `dateModified` in the ProfilePage JSON-LD whenever you change the
+   profile.
+
+---
+
 What's implemented in code vs. what's on you to do — split honestly, with
 current (Aug 2026) guidance, not 2023-era advice.
 

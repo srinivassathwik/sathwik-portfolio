@@ -58,3 +58,14 @@
   margin-bottom: 1.25rem;
   font-size: 1.1rem;
 }
+
+/* On phones, keep the admin entry point but make it unobtrusive so it
+   doesn't sit on top of the content visitors are reading. */
+@media (max-width: 600px) {
+  .admin-bar { bottom: 0.9rem; right: 0.9rem; }
+  .admin-pill:not(.admin-pill--active) {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.68rem;
+    opacity: 0.65;
+  }
+}
