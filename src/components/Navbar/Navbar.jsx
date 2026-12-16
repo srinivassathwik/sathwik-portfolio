@@ -124,6 +124,14 @@ export default function Navbar() {
                 {label}
               </motion.a>
             ))}
+            <button
+              type="button"
+              className="mobile-link mobile-search"
+              onClick={() => { setMenuOpen(false); window.dispatchEvent(new Event('open-command-palette')); }}
+            >
+              <span className="mobile-num font-mono">⌘K</span>
+              Quick search
+            </button>
           </motion.div>
         )}
       </AnimatePresence>

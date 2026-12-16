@@ -86,7 +86,46 @@ class MockAudioContext {
       disconnect: vi.fn(),
     };
   }
+  // Used by the calm ambient soundscapes + per-item piano phrases
+  // (src/lib/ambient.js): looped noise beds, reverb, stereo pan, limiter.
+  sampleRate = 8000; // tiny on purpose — keeps noise/reverb buffers cheap in tests
+  createBuffer(channels, length) {
+    return {
+      length,
+      numberOfChannels: channels,
+      getChannelData: () => new Float32Array(length),
+    };
+  }
+  createBufferSource() {
+    return {
+      buffer: null,
+      loop: false,
+      onended: null,
+      connect: vi.fn(),
+      disconnect: vi.fn(),
+      start: vi.fn(),
+      stop: vi.fn(),
+    };
+  }
+  createConvolver() {
+    return { buffer: null, connect: vi.fn(), disconnect: vi.fn() };
+  }
+  createStereoPanner() {
+    return { pan: makeAudioParam(0), connect: vi.fn(), disconnect: vi.fn() };
+  }
+  createDynamicsCompressor() {
+    return {
+      threshold: makeAudioParam(-24),
+      knee: makeAudioParam(30),
+      ratio: makeAudioParam(12),
+      attack: makeAudioParam(0.003),
+      release: makeAudioParam(0.25),
+      connect: vi.fn(),
+      disconnect: vi.fn(),
+    };
+  }
   resume() { return Promise.resolve(); }
+  suspend() { return Promise.resolve(); }
 }
 window.AudioContext = MockAudioContext;
 

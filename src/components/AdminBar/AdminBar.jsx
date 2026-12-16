@@ -55,9 +55,9 @@ export default function AdminBar() {
             </button>
           </>
         ) : (
-          <button className="admin-pill" onClick={() => setShowLogin(true)}>
+          <button className="admin-pill" onClick={() => setShowLogin(true)} aria-label="Admin login" title="Admin login">
             <span className="admin-dot" />
-            Admin login
+            <span className="admin-label">Admin login</span>
           </button>
         )}
       </div>

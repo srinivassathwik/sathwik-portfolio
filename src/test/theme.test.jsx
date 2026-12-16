@@ -15,12 +15,12 @@ describe('Theme system', () => {
     document.documentElement.removeAttribute('data-theme');
   });
 
-  it('THEMES exports exactly the 5 confirmed themes with unique ids', () => {
-    expect(THEMES).toHaveLength(5);
+  it('THEMES exports exactly the 6 confirmed themes with unique ids', () => {
+    expect(THEMES).toHaveLength(6);
     const ids = THEMES.map(t => t.id);
-    expect(new Set(ids).size).toBe(5);
+    expect(new Set(ids).size).toBe(6);
     expect(ids).toEqual(
-      expect.arrayContaining(['terminal', 'kinetic', 'pearl', 'gotham', 'voyage'])
+      expect.arrayContaining(['terminal', 'kinetic', 'pearl', 'gotham', 'voyage', 'bharat'])
     );
   });
 
@@ -46,8 +46,8 @@ describe('Theme system', () => {
     render(<App />);
     const current = document.documentElement.getAttribute('data-theme');
     // ThemeProvider reads dataset.theme on mount; if unset it should still
-    // resolve to one of the 5 valid ids, never undefined/garbage.
-    expect(['terminal', 'kinetic', 'pearl', 'gotham', 'voyage', null]).toContain(current);
+    // resolve to one of the 6 valid ids, never undefined/garbage.
+    expect(['terminal', 'kinetic', 'pearl', 'gotham', 'voyage', 'bharat', null]).toContain(current);
   });
 
   it('command palette exposes a working "shuffle theme" and per-theme switch commands', async () => {

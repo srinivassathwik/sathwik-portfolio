@@ -17,6 +17,7 @@ const COPY = {
   // and the earlier design conversation for why.
   gotham:   { bubble: 'psst — click here →' },
   voyage:   { bubble: 'follow me →' },
+  bharat:   { bubble: 'namaste — this way →' },
 };
 
 function MascotShape({ theme }) {
@@ -35,6 +36,17 @@ function MascotShape({ theme }) {
           <path d="M4 18h26l-3 6H7l-3-6z" fill="var(--text-primary)"/>
           <path d="M17 18V4l9 8-9 6z" fill="var(--accent-secondary)"/>
           <line x1="17" y1="4" x2="17" y2="18" stroke="var(--bg-primary)" strokeWidth="1.4"/>
+        </svg>
+      );
+    case 'bharat':
+      // A small clay diya (oil lamp) with a flickering flame
+      return (
+        <svg className="mascot-diya" width="30" height="28" viewBox="0 0 34 30" fill="none">
+          <path className="mascot-flame" d="M17 2c3 4 4.5 6.5 4.5 9a4.5 4.5 0 0 1-9 0c0-2.5 1.5-5 4.5-9z" fill="var(--accent)"/>
+          <path d="M17 6c1.3 2 2 3.2 2 4.4a2 2 0 0 1-4 0c0-1.2.7-2.4 2-4.4z" fill="var(--text-primary)"/>
+          <path d="M3 16h28c0 6.5-6 11-14 11S3 22.5 3 16z" fill="var(--accent-secondary)"/>
+          <path d="M3 16h28" stroke="var(--accent)" strokeWidth="1.6"/>
+          <path d="M9 21.5c4 2 12 2 16 0" stroke="var(--accent)" strokeWidth="1" strokeLinecap="round" opacity=".7"/>
         </svg>
       );
     case 'pearl':

@@ -127,6 +127,7 @@ export default function Freelance() {
               <motion.div
                 key={svc.id || i}
                 className="svc-card"
+                data-note={svc.title}
                 initial={{ opacity: 0, y: 30 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: 0.1 + i * 0.08, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}

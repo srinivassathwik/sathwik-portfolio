@@ -11,6 +11,7 @@ import Loader      from './components/Loader/Loader';
 import Cursor      from './components/Cursor/Cursor';
 import CommandPalette from './components/CommandPalette/CommandPalette';
 import GuideMascot from './components/GuideMascot/GuideMascot';
+import ScrollMotion from './components/ScrollMotion/ScrollMotion';
 import Navbar      from './components/Navbar/Navbar';
 import Hero        from './components/Hero/Hero';
 import About       from './components/About/About';
@@ -54,6 +55,9 @@ export default function App() {
 
       {/* ⌘K quick nav */}
       <CommandPalette />
+
+      {/* Cards drift / swing as you scroll (character differs per theme) */}
+      <ScrollMotion />
 
       {/* Theme-aware guide companion, fixed bottom-left */}
       <GuideMascot />

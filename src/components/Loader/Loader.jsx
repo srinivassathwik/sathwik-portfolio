@@ -16,6 +16,7 @@ const TAGLINES = {
   pearl:    'Setting the mood, gently...',
   gotham:   'The city is quiet. Not for long.',
   voyage:   'Setting a course for the horizon.',
+  bharat:   'Lighting the diyas...',
 };
 
 export default function Loader({ onComplete }) {

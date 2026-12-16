@@ -16,6 +16,7 @@ export const THEMES = [
   { id: 'pearl',    label: 'Hyderabad Pearl',     blurb: 'Warm espresso-dark, italic serif.' },
   { id: 'gotham',   label: 'Gotham',              blurb: 'Dark-noir, signal yellow.' },
   { id: 'voyage',   label: 'Voyage',              blurb: 'Ocean gradient, gold and crimson.' },
+  { id: 'bharat',   label: 'Bharat',              blurb: 'Kumkum maroon, marigold and peacock — a festival of lights.' },
 ];
 
 const THEME_IDS = THEMES.map(t => t.id);

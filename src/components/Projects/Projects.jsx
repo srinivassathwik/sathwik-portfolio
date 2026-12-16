@@ -66,6 +66,7 @@ function ProjectCard({ project, index, inView, isAdmin, onEdit }) {
     <motion.div
       ref={cardRef}
       className={`project-card ${project.featured ? 'featured' : ''}`}
+      data-note={project.title}
       initial={{ opacity: 0, y: 50 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ delay: index * 0.1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}

@@ -24,6 +24,7 @@ describe('Loader tagline + guide mascot, per theme', () => {
     pearl:    /setting the mood, gently/i,
     gotham:   /the city is quiet\. not for long\./i,
     voyage:   /setting a course for the horizon/i,
+    bharat:   /lighting the diyas/i,
   };
 
   it.each(THEMES.map((t) => t.id))(

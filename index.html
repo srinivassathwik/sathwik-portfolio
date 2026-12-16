@@ -70,7 +70,7 @@
          One stylesheet request covers all of them; browsers only
          download the font files a theme actually uses. -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Serif+Display:ital@0;1&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Sans:wght@400..600&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Outfit:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Serif+Display:ital@0;1&family=Hind:wght@400;500;600&family=Rozha+One&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Sans:wght@400..600&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Outfit:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     />
 
@@ -78,20 +78,21 @@
          THEME SELECTION — runs synchronously, before first paint,
          so there's never a flash of the wrong theme. Priority:
          1. ?theme=NAME in the URL (for sharing/demoing a specific one)
-         2. Otherwise, a random pick from the 5 themes every visit.
+         2. Otherwise, a random pick from the 6 themes every visit.
          The actual color/font values live in src/styles/themes.css
          as [data-theme="..."] blocks; this script only decides WHICH
          one applies. See src/context/ThemeContext.jsx for the React
          side (lets components read/change it after mount). -->
     <script>
       (function () {
-        var THEMES = ['terminal', 'kinetic', 'pearl', 'gotham', 'voyage'];
+        var THEMES = ['terminal', 'kinetic', 'pearl', 'gotham', 'voyage', 'bharat'];
         var BG_COLORS = {
           terminal: '#0A0A0A',
           kinetic:  '#F2F0EA',
           pearl:    '#F4EEE3',
           gotham:   '#070708',
           voyage:   '#0B1E29',
+          bharat:   '#2B0A13',
         };
         var params = new URLSearchParams(window.location.search);
         var requested = params.get('theme');

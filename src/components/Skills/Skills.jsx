@@ -106,6 +106,7 @@ export default function Skills() {
                 transition={{ delay: 0.1 + i * 0.05, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                 whileHover={{ y: -6, transition: { duration: 0.25 } }}
                 data-cursor-hover
+                data-note={skill.name}
                 style={{ '--c-bg': colors.bg, '--c-border': colors.border, '--c-text': colors.text, position: 'relative' }}
               >
                 {isAdmin && (

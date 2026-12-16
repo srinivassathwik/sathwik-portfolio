@@ -1,0 +1,92 @@
+/* ============================================================
+   MOBILE POLISH — loaded last. Everything here is layout/size only;
+   it never changes what a section shows or does.
+
+   Written against real phone widths (360 / 390 / 430px):
+     • the page must never scroll sideways
+     • one clear row in the header (logo · sound · menu)
+     • tighter vertical rhythm — no screen-high empty gaps
+     • 44px tap targets, and a visible press state on touch
+     • long chip rows scroll sideways instead of stacking 4 deep
+   `html body` in front of selectors is deliberate: several section
+   stylesheets load lazily (after this one) and must not win ties.
+   ============================================================ */
+
+/* Nothing may push the page wider than the screen (off-screen
+   reveal offsets, decorative blobs, long words…). `clip` — unlike
+   `hidden` — doesn't turn the element into a scroll container, so
+   position: sticky and scroll listeners keep working. */
+html, body { max-width: 100%; overflow-x: clip; }
+main { overflow-x: hidden; overflow-x: clip; }
+
+/* ⌘K is a keyboard shortcut: on touch screens it lives in the menu. */
+@media (max-width: 900px) {
+  html body .navbar-cmdk { display: none; }
+  html body .navbar-inner { gap: 0.75rem; }
+  html body .navbar-actions { margin-left: auto; }
+  html body .navbar-toggle { margin-left: 0; padding: 12px 10px; }
+  html body .sound-toggle { width: 42px; height: 42px; }
+}
+html body button.mobile-link {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--border-card);
+  font: inherit;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  /* Vertical rhythm */
+  html body .section { padding: 3.25rem 0; }
+  html body :is(.skills-header, .proj-header, .story-header, .faq-header,
+    .phil-header, .contact-header) { margin-bottom: 1.75rem; }
+  html body .story-header { margin-bottom: 2.25rem; }
+  html body .exp-layout, html body .freelance-layout, html body .about-grid { gap: 2rem; }
+  html body .story-timeline { gap: 1.5rem; }
+  html body .timeline-card { padding: 1.15rem 1.15rem; }
+
+  /* Category chips: one swipeable row with a soft fade, not four stacked rows */
+  html body .skills-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0.5rem;
+    margin: 0 -1.25rem 1.75rem;
+    padding: 0.2rem 1.25rem 0.6rem;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 1.25rem, #000 calc(100% - 2.25rem), transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 1.25rem, #000 calc(100% - 2.25rem), transparent 100%);
+  }
+  html body .skills-filters::-webkit-scrollbar { display: none; }
+  html body .filter-btn { flex: 0 0 auto; scroll-snap-align: start; white-space: nowrap; }
+
+  /* Links that were text-height: give them a thumb-sized hit area */
+  html body :is(.fl-cta, .email-link, .footer-link, .navbar-logo) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  html body .footer-link { min-width: 44px; justify-content: center; }
+
+  /* The admin entry point: a small dot instead of a wide pill on top of the text */
+  html body .admin-pill:not(.admin-pill--active) {
+    width: 40px; height: 40px; padding: 0;
+    justify-content: center;
+    gap: 0;
+  }
+  html body .admin-pill:not(.admin-pill--active) .admin-label { display: none; }
+}
+
+/* Touch: a visible press state (there's no hover on a phone) */
+@media (hover: none) {
+  html { -webkit-tap-highlight-color: transparent; }
+  html body :is(.cta-primary, .cta-secondary, .filter-btn, .navbar-toggle,
+    .sound-toggle, .proj-toggle, .faq-question, .mobile-link):active {
+    transform: scale(0.97);
+    opacity: 0.9;
+  }
+}

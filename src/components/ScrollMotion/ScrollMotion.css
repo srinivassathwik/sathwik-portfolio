@@ -1,0 +1,33 @@
+/* ============================================================
+   SCROLL MOTION — per-theme character + how the values are applied.
+   See ScrollMotion.jsx. Amounts are read by JS from these variables:
+     --sm-y     vertical drift across one viewport (px)
+     --sm-x     sideways swing, desktop only (px)
+     --sm-r     tilt while passing through the viewport (deg)
+     --sm-bob   extra boat-like bobbing (px)
+     --sm-sway  pendulum sway (deg)
+     --sm-lag2  how much every second card lags behind (0–1)
+   ============================================================ */
+html { --sm-y: 14px; --sm-x: 0px; --sm-r: 0deg; --sm-bob: 0px; --sm-sway: 0deg; --sm-lag2: 0.55; }
+
+html[data-theme="terminal"] { --sm-y: 12px; --sm-lag2: 0.7; }
+html[data-theme="kinetic"]  { --sm-y: 30px; --sm-x: 16px; --sm-r: 2.4deg; --sm-lag2: 0.4; }
+html[data-theme="pearl"]    { --sm-y: 10px; --sm-lag2: 0.8; }
+html[data-theme="gotham"]   { --sm-y: 8px;  --sm-x: 26px; --sm-r: 0.9deg; --sm-lag2: 0.6; }
+html[data-theme="voyage"]   { --sm-y: 14px; --sm-r: 0.5deg; --sm-bob: 8px; --sm-lag2: 0.6; }
+html[data-theme="bharat"]   { --sm-y: 16px; --sm-r: 1deg; --sm-sway: 0.7deg; --sm-lag2: 0.6; }
+
+/* Individual transform properties stack with framer-motion's `transform`. */
+html body [data-sm] {
+  translate: var(--smx, 0px) var(--smy, 0px);
+  rotate: var(--smr, 0deg);
+  /* Some cards use `transition: all` — that would also ease translate/rotate
+     and make them lag behind the scroll. List the properties explicitly. */
+  transition-property: opacity, transform, background, background-color, border-color,
+    box-shadow, color, filter, outline-color, outline-offset;
+}
+html body [data-sm].sm-live { will-change: translate, rotate; }
+
+@media (prefers-reduced-motion: reduce) {
+  html body [data-sm] { translate: none; rotate: none; }
+}

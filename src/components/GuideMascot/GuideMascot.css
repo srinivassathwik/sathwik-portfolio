@@ -255,6 +255,32 @@
   92%, 100% { opacity: 0; }
 }
 
+/* Bharat: a diya whose flame flickers, with a warm halo that breathes */
+.mascot-diya { overflow: visible; }
+.mascot-flame {
+  transform-origin: 17px 12px;
+  animation: mascotFlicker 1.1s ease-in-out infinite alternate;
+}
+@keyframes mascotFlicker {
+  0%   { transform: scale(1, 1) rotate(-3deg); }
+  40%  { transform: scale(0.94, 1.08) rotate(2deg); }
+  100% { transform: scale(1.04, 0.96) rotate(-1deg); }
+}
+.guide-shape--bharat { position: relative; }
+.guide-shape--bharat::before {
+  content: '';
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.5), transparent 70%);
+  animation: mascotHalo 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes mascotHalo {
+  0%, 100% { opacity: 0.45; }
+  50%       { opacity: 0.95; }
+}
+
 /* Hide on very small screens to avoid crowding content, and
    respect reduced-motion preferences by freezing the patrol. */
 @media (max-width: 480px) {
@@ -269,6 +295,8 @@
   .mascot-orb,
   .mascot-bat,
   .mascot-boat,
+  .mascot-flame,
+  .guide-shape--bharat::before,
   .guide-shape--terminal::before,
   .guide-shape--kinetic::before,
   .guide-shape--pearl::before,
